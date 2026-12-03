@@ -1,0 +1,3306 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  AlertTriangle,
+  Bell,
+  Camera as CameraIcon,
+  Check,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  Eye,
+  FileCheck2,
+  FileText,
+  Grid2X2,
+  Grid3X3,
+  ImagePlus,
+  Maximize2,
+  Menu,
+  Network,
+  Play,
+  Plus,
+  Printer,
+  Radio,
+  RefreshCw,
+  Repeat,
+  ScanFace,
+  Search,
+  Settings2,
+  Shield,
+  ShieldAlert,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  Square,
+  Trash2,
+  UploadCloud,
+  Usb,
+  UserRoundPlus,
+  UsersRound,
+  Video,
+  X,
+  XCircle,
+} from 'lucide-react'
+import { api } from './api'
+import type {
+  Camera,
+  CameraSource,
+  DetectionEvent,
+  FaceCompareResult,
+  Page,
+  SampleStudentTemplate,
+  Stats,
+  Student,
+} from './types'
+
+const emptyStats: Stats = {
+  cameras_total: 0,
+  cameras_online: 0,
+  events_today: 0,
+  high_risk_today: 0,
+  avg_score_today: 0,
+  gpu_name: null,
+  gpu_memory_used_mb: null,
+  gpu_memory_total_mb: null,
+  model_ready: false,
+  model_path: 'models/vape_best.pt',
+  students_enrolled: 0,
+  face_recognition_enabled: false,
+}
+
+const formatTime = (value: string) =>
+  new Intl.DateTimeFormat('vi-VN', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(new Date(value))
+
+const formatClock = (value: string) =>
+  new Intl.DateTimeFormat('vi-VN', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }).format(new Date(value))
+
+const percent = (value: number) => `${Math.round(value * 100)}%`
+
+function eventViolationTitle(event: DetectionEvent): string {
+  if (event.signals.device === 0 && event.signals.temporal === 0 && event.signals.hand_mouth === 0) {
+    return 'Ảnh chụp bằng chứng thủ công'
+  }
+  const text = `${event.camera_name} ${event.zone}`.toLowerCase()
+  if (text.includes('thuốc lá') || text.includes('cigarette')) {
+    return 'Phát hiện hút thuốc lá điếu'
+  }
+  if (text.includes('vape') || text.includes('pod') || text.includes('điện tử')) {
+    return 'Phát hiện sử dụng thuốc lá điện tử (Vape/Pod)'
+  }
+  return 'Phát hiện hành vi hút thuốc lá / Vape'
+}
+
+function App() {
+  const [page, setPage] = useState<Page>('overview')
+  const [cameras, setCameras] = useState<Camera[]>([])
+  const [cameraSources, setCameraSources] = useState<CameraSource[]>([])
+  const [events, setEvents] = useState<DetectionEvent[]>([])
+  const [students, setStudents] = useState<Student[]>([])
+  const [stats, setStats] = useState<Stats>(emptyStats)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [showAddCamera, setShowAddCamera] = useState(false)
+  const [editingCamera, setEditingCamera] = useState<Camera | null>(null)
+  const [showAddStudent, setShowAddStudent] = useState(false)
+  const [showFaceCompare, setShowFaceCompare] = useState(false)
+  const [selectedCameraId, setSelectedCameraId] = useState<string | null>(null)
+  const [inspectEvent, setInspectEvent] = useState<DetectionEvent | null>(null)
+  const [notifications, setNotifications] = useState<DetectionEvent[]>([])
+  const [batchOperating, setBatchOperating] = useState(false)
+  const [cameraPermission, setCameraPermission] = useState<'prompt' | 'granted' | 'denied'>('prompt')
+
+  useEffect(() => {
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions
+        .query({ name: 'camera' as PermissionName })
+        .then((res) => {
+          setCameraPermission(res.state as 'prompt' | 'granted' | 'denied')
+          res.onchange = () => setCameraPermission(res.state as 'prompt' | 'granted' | 'denied')
+        })
+        .catch(() => {})
+    }
+  }, [])
+
+  const requestCameraPermission = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true })
+      setCameraPermission('granted')
+      stream.getTracks().forEach((track) => track.stop())
+    } catch {
+      setCameraPermission('denied')
+    }
+  }
+
+  const notifyEvent = useCallback((event: DetectionEvent) => {
+    setNotifications((current) => [event, ...current.filter((item) => item.id !== event.id)].slice(0, 3))
+  }, [])
+
+  const refresh = useCallback(async () => {
+    try {
+      const [nextStats, nextCameras, nextSources, nextEvents, nextStudents] = await Promise.all([
+        api.stats(),
+        api.cameras(),
+        api.cameraSources(),
+        api.events(),
+        api.students(),
+      ])
+      setStats(nextStats)
+      setCameras(nextCameras)
+      setCameraSources(nextSources)
+      setEvents(nextEvents)
+      setStudents(nextStudents)
+      setError(null)
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Không thể kết nối máy chủ giám sát')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    void refresh()
+    const timer = window.setInterval(() => void refresh(), 4000)
+    const protocol = location.protocol === 'https:' ? 'wss' : 'ws'
+    const socket = new WebSocket(`${protocol}://${location.host}/ws/events`)
+    socket.onmessage = (message) => {
+      try {
+        const payload = JSON.parse(message.data) as { type?: string; data?: DetectionEvent }
+        if (payload.type === 'event.created' && payload.data) {
+          notifyEvent(payload.data)
+        }
+      } catch {
+        // Ignore non-json frames
+      }
+      void refresh()
+    }
+    return () => {
+      window.clearInterval(timer)
+      socket.close()
+    }
+  }, [notifyEvent, refresh])
+
+  useEffect(() => {
+    if (!notifications.length) return
+    const timer = window.setTimeout(() => setNotifications((current) => current.slice(0, -1)), 6000)
+    return () => window.clearTimeout(timer)
+  }, [notifications])
+
+  const nav = (target: Page) => {
+    setPage(target)
+    setSidebarOpen(false)
+  }
+
+  const handleStartAll = async () => {
+    setBatchOperating(true)
+    setError(null)
+    try {
+      await api.startAllCameras()
+      await refresh()
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Không thể khởi động tất cả camera')
+    } finally {
+      setBatchOperating(false)
+    }
+  }
+
+  const handleStopAll = async () => {
+    setBatchOperating(true)
+    setError(null)
+    try {
+      await api.stopAllCameras()
+      await refresh()
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Không thể tạm dừng tất cả camera')
+    } finally {
+      setBatchOperating(false)
+    }
+  }
+
+  const pendingEventsCount = useMemo(
+    () => events.filter((e) => e.status === 'new' || e.status === 'reviewing').length,
+    [events]
+  )
+
+  return (
+    <div className="app-shell">
+      <a className="skip-link" href="#main-content">
+        Bỏ qua điều hướng
+      </a>
+      <Sidebar
+        page={page}
+        open={sidebarOpen}
+        onNavigate={nav}
+        pendingCount={pendingEventsCount}
+      />
+      {sidebarOpen && (
+        <button
+          className="sidebar-scrim"
+          aria-label="Đóng menu"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      <main className="main" id="main-content">
+        <Header
+          page={page}
+          online={stats.cameras_online}
+          totalCameras={stats.cameras_total}
+          error={error}
+          onMenu={() => setSidebarOpen(true)}
+          onRefresh={() => void refresh()}
+          onStartAll={handleStartAll}
+          onStopAll={handleStopAll}
+          batchOperating={batchOperating}
+        />
+
+        <div className="content">
+          {loading ? (
+            <Loading />
+          ) : (
+            <>
+              {page === 'overview' && (
+                <Overview
+                  stats={stats}
+                  cameras={cameras}
+                  events={events}
+                  onPage={nav}
+                  onOpenCamera={(camera) => setSelectedCameraId(camera.id)}
+                  onInspectEvent={(event) => setInspectEvent(event)}
+                  onToggleCamera={async (camera) => {
+                    setError(null)
+                    try {
+                      if (camera.status === 'online' || camera.status === 'starting') {
+                        await api.stopCamera(camera.id)
+                      } else {
+                        await api.startCamera(camera.id)
+                      }
+                      await refresh()
+                    } catch (reason) {
+                      setError(reason instanceof Error ? reason.message : 'Thao tác camera thất bại')
+                    }
+                  }}
+                  onCaptureCamera={async (camera) => {
+                    setError(null)
+                    try {
+                      const event = await api.captureEvidence(camera.id)
+                      notifyEvent(event)
+                      await refresh()
+                    } catch (reason) {
+                      setError(reason instanceof Error ? reason.message : 'Không thể chụp bằng chứng')
+                    }
+                  }}
+                  onStartAll={handleStartAll}
+                  onStopAll={handleStopAll}
+                  batchOperating={batchOperating}
+                  cameraPermission={cameraPermission}
+                  onRequestCameraPermission={requestCameraPermission}
+                  onAddCamera={() => setShowAddCamera(true)}
+                />
+              )}
+
+              {page === 'events' && (
+                <ViolationsPage
+                  events={events}
+                  onInspect={(event) => setInspectEvent(event)}
+                  onStatus={async (event, status, note) => {
+                    await api.updateEvent(event.id, status, note)
+                    await refresh()
+                  }}
+                  onIdentity={async (event, status) => {
+                    await api.verifyIdentity(event.id, status === 'verified' ? event.student_id : null, status)
+                    await refresh()
+                  }}
+                />
+              )}
+
+              {page === 'cameras' && (
+                <CamerasPage
+                  cameras={cameras}
+                  sources={cameraSources}
+                  cameraPermission={cameraPermission}
+                  onRequestCameraPermission={requestCameraPermission}
+                  onAdd={() => setShowAddCamera(true)}
+                  onEdit={(camera) => setEditingCamera(camera)}
+                  onOpen={(camera) => setSelectedCameraId(camera.id)}
+                  onAction={async (camera, action) => {
+                    setError(null)
+                    try {
+                      if (action === 'start') await api.startCamera(camera.id)
+                      if (action === 'stop') await api.stopCamera(camera.id)
+                      if (action === 'delete') await api.deleteCamera(camera.id)
+                      await refresh()
+                    } catch (reason) {
+                      setError(reason instanceof Error ? reason.message : 'Thao tác thất bại')
+                    }
+                  }}
+                />
+              )}
+
+              {page === 'students' && (
+                <StudentsPage
+                  students={students}
+                  recognitionEnabled={stats.face_recognition_enabled}
+                  onAdd={() => setShowAddStudent(true)}
+                  onCompare={() => setShowFaceCompare(true)}
+                  onDelete={async (student) => {
+                    await api.deleteStudent(student.id)
+                    await refresh()
+                  }}
+                />
+              )}
+            </>
+          )}
+        </div>
+      </main>
+
+      {showAddCamera && (
+        <AddCameraModal
+          sources={cameraSources}
+          onClose={() => setShowAddCamera(false)}
+          onSubmit={async (payload) => {
+            await api.addCamera(payload)
+            setShowAddCamera(false)
+            await refresh()
+          }}
+        />
+      )}
+
+      {editingCamera && (
+        <EditCameraModal
+          camera={editingCamera}
+          sources={cameraSources}
+          onClose={() => setEditingCamera(null)}
+          onSubmit={async (payload) => {
+            await api.updateCamera(editingCamera.id, payload)
+            setEditingCamera(null)
+            await refresh()
+          }}
+        />
+      )}
+
+      {showAddStudent && (
+        <AddStudentModal
+          onClose={() => setShowAddStudent(false)}
+          onSubmit={async (form) => {
+            await api.addStudent(form)
+            setShowAddStudent(false)
+            await refresh()
+          }}
+        />
+      )}
+
+      {showFaceCompare && (
+        <FaceCompareModal
+          students={students}
+          onClose={() => setShowFaceCompare(false)}
+        />
+      )}
+
+      {selectedCameraId && cameras.find((camera) => camera.id === selectedCameraId) && (
+        <MonitorModal
+          camera={cameras.find((camera) => camera.id === selectedCameraId)!}
+          events={events.filter((event) => event.camera_id === selectedCameraId)}
+          onClose={() => setSelectedCameraId(null)}
+          onCapture={async (camera) => {
+            const event = await api.captureEvidence(camera.id)
+            notifyEvent(event)
+            await refresh()
+          }}
+          onToggle={async (camera) => {
+            if (camera.status === 'online' || camera.status === 'starting') {
+              await api.stopCamera(camera.id)
+            } else {
+              await api.startCamera(camera.id)
+            }
+            await refresh()
+          }}
+        />
+      )}
+
+      {inspectEvent && (
+        <EventDetailModal
+          event={inspectEvent}
+          onClose={() => setInspectEvent(null)}
+          onStatus={async (status, note) => {
+            await api.updateEvent(inspectEvent.id, status, note)
+            setInspectEvent((cur) => (cur ? { ...cur, status, note: note || null } : null))
+            await refresh()
+          }}
+          onIdentity={async (status) => {
+            await api.verifyIdentity(inspectEvent.id, status === 'verified' ? inspectEvent.student_id : null, status)
+            setInspectEvent((cur) => (cur ? { ...cur, identity_status: status } : null))
+            await refresh()
+          }}
+        />
+      )}
+
+      <EventNotifications
+        events={notifications}
+        onDismiss={(id) => setNotifications((current) => current.filter((event) => event.id !== id))}
+        onView={() => nav('events')}
+      />
+    </div>
+  )
+}
+
+function Sidebar({
+  page,
+  open,
+  onNavigate,
+  pendingCount,
+}: {
+  page: Page
+  open: boolean
+  onNavigate: (page: Page) => void
+  pendingCount: number
+}) {
+  const items = [
+    { id: 'overview' as Page, label: 'Giám sát trực tiếp', icon: Video, badge: null },
+    {
+      id: 'events' as Page,
+      label: 'Danh sách vi phạm',
+      icon: ShieldAlert,
+      badge: pendingCount > 0 ? String(pendingCount) : null,
+    },
+    { id: 'cameras' as Page, label: 'Quản lý camera', icon: CameraIcon, badge: null },
+    { id: 'students' as Page, label: 'Hồ sơ học sinh', icon: UsersRound, badge: null },
+  ]
+
+  return (
+    <aside className={`sidebar ${open ? 'sidebar--open' : ''}`} aria-label="Điều hướng hệ thống">
+      <div className="brand">
+        <div className="brand-mark">
+          <ShieldCheck aria-hidden="true" />
+        </div>
+        <div>
+          <strong>VapeGuard VMS</strong>
+          <span>Giám sát an ninh học đường</span>
+        </div>
+      </div>
+
+      <nav className="nav-list">
+        <p className="nav-label">Vận hành giám sát</p>
+        {items.map(({ id, label, icon: Icon, badge }) => (
+          <button
+            key={id}
+            className={`nav-item ${page === id ? 'active' : ''}`}
+            onClick={() => onNavigate(id)}
+            aria-current={page === id ? 'page' : undefined}
+          >
+            <Icon size={19} aria-hidden="true" />
+            <span>{label}</span>
+            {badge && <span className="nav-badge-pill">{badge}</span>}
+            {page === id && <span className="nav-dot" />}
+          </button>
+        ))}
+      </nav>
+
+      <div className="privacy-note">
+        <Shield size={20} aria-hidden="true" />
+        <div>
+          <strong>Hệ thống nội bộ trường học</strong>
+          <span>Hình ảnh & nhật ký lưu trữ cục bộ, bảo mật và chỉ sử dụng nội bộ.</span>
+        </div>
+      </div>
+
+      <div className="sidebar-footer">
+        <span className="live-pulse" />
+        Máy chủ giám sát: <strong>Hoạt động</strong>
+      </div>
+    </aside>
+  )
+}
+
+const pageTitles: Record<Page, [string, string]> = {
+  overview: ['Trung tâm giám sát trực tiếp', 'Màn hình giám sát camera thời gian thực và ghi nhận vi phạm'],
+  events: ['Danh sách hồ sơ vi phạm', 'Tra cứu bằng chứng, đối soát học sinh và xử lý kỷ luật'],
+  cameras: ['Quản lý nguồn camera', 'Cấu hình luồng camera IP/RTSP, USB và vị trí theo dõi'],
+  students: ['Cơ sở dữ liệu học sinh', 'Danh bạ học sinh phục vụ đối chiếu nhận diện khi có vi phạm'],
+  training: ['Hệ thống', 'Thông tin hệ thống'],
+}
+
+function Header({
+  page,
+  online,
+  totalCameras,
+  error,
+  onMenu,
+  onRefresh,
+  onStartAll,
+  onStopAll,
+  batchOperating,
+}: {
+  page: Page
+  online: number
+  totalCameras: number
+  error: string | null
+  onMenu: () => void
+  onRefresh: () => void
+  onStartAll: () => Promise<void>
+  onStopAll: () => Promise<void>
+  batchOperating: boolean
+}) {
+  return (
+    <header className="topbar">
+      <button className="icon-button menu-button" onClick={onMenu} aria-label="Mở menu">
+        <Menu />
+      </button>
+
+      <div className="page-title">
+        <span className="school-eyebrow">Trường học an toàn · Không khói thuốc & Vape</span>
+        <h1>{pageTitles[page][0]}</h1>
+        <p>{pageTitles[page][1]}</p>
+      </div>
+
+      <div className="topbar-actions">
+        {page === 'overview' && (
+          <div className="topbar-cctv-actions">
+            {online < totalCameras ? (
+              <button
+                type="button"
+                className="primary-button small-action-btn"
+                disabled={batchOperating}
+                onClick={() => void onStartAll()}
+                title="Bật toàn bộ các kênh camera giám sát"
+              >
+                {batchOperating ? <RefreshCw className="spin" size={14} /> : <Play size={14} />}
+                <span>Bật tất cả camera</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="secondary-button small-action-btn"
+                disabled={batchOperating}
+                onClick={() => void onStopAll()}
+                title="Tạm dừng tất cả các luồng camera"
+              >
+                {batchOperating ? <RefreshCw className="spin" size={14} /> : <Square size={14} />}
+                <span>Tạm dừng tất cả</span>
+              </button>
+            )}
+          </div>
+        )}
+
+        {error ? (
+          <span className="connection error">
+            <XCircle size={16} /> Mất kết nối máy chủ
+          </span>
+        ) : (
+          <span className="connection">
+            <span className="live-pulse" />
+            {online}/{totalCameras} camera trực tuyến
+          </span>
+        )}
+
+        <button className="icon-button" onClick={onRefresh} aria-label="Làm mới dữ liệu" title="Làm mới dữ liệu">
+          <RefreshCw />
+        </button>
+      </div>
+    </header>
+  )
+}
+
+function Loading() {
+  return (
+    <div className="loading" role="status">
+      <RefreshCw className="spin" aria-hidden="true" />
+      <span>Đang kết nối hệ thống giám sát…</span>
+    </div>
+  )
+}
+
+function Overview({
+  stats,
+  cameras,
+  events,
+  onPage,
+  onOpenCamera,
+  onInspectEvent,
+  onToggleCamera,
+  onCaptureCamera,
+  onStartAll,
+  onStopAll,
+  batchOperating,
+  cameraPermission,
+  onRequestCameraPermission,
+  onAddCamera,
+}: {
+  stats: Stats
+  cameras: Camera[]
+  events: DetectionEvent[]
+  onPage: (page: Page) => void
+  onOpenCamera: (camera: Camera) => void
+  onInspectEvent: (event: DetectionEvent) => void
+  onToggleCamera: (camera: Camera) => Promise<void>
+  onCaptureCamera: (camera: Camera) => Promise<void>
+  onStartAll: () => Promise<void>
+  onStopAll: () => Promise<void>
+  batchOperating: boolean
+  cameraPermission?: 'prompt' | 'granted' | 'denied'
+  onRequestCameraPermission?: () => Promise<void>
+  onAddCamera?: () => void
+}) {
+  const [layout, setLayout] = useState<'all' | 'grid4' | 'focus'>('grid4')
+  const [thumbnailTick, setThumbnailTick] = useState(Date.now())
+  const [zoneFilter, setZoneFilter] = useState<string>('all')
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setThumbnailTick(Date.now())
+    }, 4000)
+    return () => clearInterval(timer)
+  }, [])
+  const [focusedCameraId, setFocusedCameraId] = useState<string>(cameras[0]?.id || '')
+
+  useEffect(() => {
+    if (!focusedCameraId && cameras.length > 0) {
+      setFocusedCameraId(cameras[0].id)
+    }
+  }, [cameras, focusedCameraId])
+
+  const zones = useMemo(() => {
+    const set = new Set<string>()
+    cameras.forEach((c) => {
+      const z = c.zone.split('·')[0].trim()
+      if (z) set.add(z)
+    })
+    return ['all', ...Array.from(set)]
+  }, [cameras])
+
+  const filteredCameras = useMemo(() => {
+    let list = cameras
+    if (zoneFilter !== 'all') {
+      list = list.filter((c) => c.zone.toLowerCase().includes(zoneFilter.toLowerCase()))
+    }
+    if (layout === 'grid4') {
+      return list.slice(0, 4)
+    }
+    return list
+  }, [cameras, zoneFilter, layout])
+
+  const recentEvents = useMemo(() => events.slice(0, 8), [events])
+
+  // Map camera ID to recent violation timestamp if occurred in last 90 seconds
+  const alertCameras = useMemo(() => {
+    const alertMap = new Map<string, DetectionEvent>()
+    const now = Date.now()
+    events.forEach((ev) => {
+      const diff = now - new Date(ev.occurred_at).getTime()
+      if (diff < 90000 && !alertMap.has(ev.camera_id)) {
+        alertMap.set(ev.camera_id, ev)
+      }
+    })
+    return alertMap
+  }, [events])
+
+  const focusedCamera = cameras.find((c) => c.id === focusedCameraId) || cameras[0]
+
+  const metrics = [
+    {
+      label: 'Kênh camera trực tuyến',
+      value: `${stats.cameras_online}/${stats.cameras_total}`,
+      helper: stats.cameras_online === stats.cameras_total && stats.cameras_total > 0 ? 'Tất cả hoạt động tốt' : 'Sẵn sàng truyền phát',
+      icon: CameraIcon,
+      tone: 'green',
+    },
+    {
+      label: 'Sự cố vi phạm hôm nay',
+      value: String(stats.events_today),
+      helper: `${stats.high_risk_today} trường hợp mức độ cao`,
+      icon: AlertTriangle,
+      tone: 'amber',
+    },
+    {
+      label: 'Hồ sơ học sinh',
+      value: String(stats.students_enrolled),
+      helper: stats.face_recognition_enabled ? 'Đối soát nhận diện tự động' : 'Chế độ giám sát chuẩn',
+      icon: UsersRound,
+      tone: 'blue',
+    },
+    {
+      label: 'Tình trạng hệ thống',
+      value: 'Sẵn sàng',
+      helper: stats.gpu_name ? 'Tăng tốc phần cứng GPU' : 'Phân tích tự động thời gian thực',
+      icon: ShieldCheck,
+      tone: 'violet',
+    },
+  ]
+
+  return (
+    <>
+      {/* Metric summary */}
+      <section className="metric-grid" aria-label="Chỉ số vận hành">
+        {metrics.map(({ label, value, helper, icon: Icon, tone }) => (
+          <article className="metric-card" key={label}>
+            <div className={`metric-icon ${tone}`}>
+              <Icon aria-hidden="true" />
+            </div>
+            <div>
+              <span>{label}</span>
+              <strong>{value}</strong>
+              <small>{helper}</small>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      {/* Main CCTV Surveillance Center */}
+      <section className="cctv-center-section" aria-label="Trung tâm camera giám sát">
+        <div className="cctv-toolbar">
+          <div className="cctv-toolbar-left">
+            <span className="live-status-pill">
+              <span className="live-pulse" />
+              <strong>TRỰC TIẾP</strong>
+            </span>
+            <h2>Màn hình camera trung tâm ({filteredCameras.length} kênh)</h2>
+
+            {/* Browser Camera Permission Status & Action */}
+            {cameraPermission === 'granted' ? (
+              <span className="cam-perm-badge granted" title="Trình duyệt đã được cấp quyền truy cập camera thiết bị">
+                <CheckCircle2 size={13} />
+                <span>Camera thiết bị: Đã cho phép</span>
+              </span>
+            ) : onRequestCameraPermission ? (
+              <button
+                type="button"
+                className={`cam-perm-btn ${cameraPermission === 'denied' ? 'denied' : ''}`}
+                onClick={() => void onRequestCameraPermission()}
+                title="Bấm để cấp quyền truy cập camera trên thiết bị"
+              >
+                <Video size={13} />
+                <span>{cameraPermission === 'denied' ? 'Camera bị chặn - Bấm cấp lại' : 'Cho phép Camera thiết bị'}</span>
+              </button>
+            ) : null}
+          </div>
+
+          <div className="cctv-toolbar-actions">
+            {/* Zone filters */}
+            {zones.length > 2 && (
+              <div className="cctv-filter-chips">
+                {zones.map((z) => (
+                  <button
+                    key={z}
+                    type="button"
+                    className={`cctv-chip ${zoneFilter === z ? 'active' : ''}`}
+                    onClick={() => setZoneFilter(z)}
+                  >
+                    {z === 'all' ? 'Tất cả khu vực' : z}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Layout switchers */}
+            <div className="cctv-layout-group" role="group" aria-label="Bố cục hiển thị">
+              <button
+                type="button"
+                className={`cctv-layout-btn ${layout === 'all' ? 'active' : ''}`}
+                onClick={() => setLayout('all')}
+                title="Lưới tất cả camera"
+              >
+                <Grid3X3 size={16} />
+                <span>Tất cả</span>
+              </button>
+              <button
+                type="button"
+                className={`cctv-layout-btn ${layout === 'grid4' ? 'active' : ''}`}
+                onClick={() => setLayout('grid4')}
+                title="Lưới 4 camera (2x2)"
+              >
+                <Grid2X2 size={16} />
+                <span>Lưới 4</span>
+              </button>
+              <button
+                type="button"
+                className={`cctv-layout-btn ${layout === 'focus' ? 'active' : ''}`}
+                onClick={() => setLayout('focus')}
+                title="Tiêu điểm 1 camera lớn"
+              >
+                <Maximize2 size={16} />
+                <span>Tiêu điểm</span>
+              </button>
+            </div>
+
+            {/* Quick Refresh Thumbnails */}
+              <button
+                type="button"
+                className="secondary-button cctv-quick-btn"
+                onClick={() => setThumbnailTick(Date.now())}
+                title="Làm mới ảnh tĩnh tất cả camera"
+              >
+                <RefreshCw size={14} />
+                <span>Làm mới ảnh</span>
+              </button>
+              {/* Batch toggle */}
+            <div className="cctv-batch-btns">
+              {onAddCamera && (
+                <button
+                  type="button"
+                  className="secondary-button cctv-quick-btn"
+                  onClick={onAddCamera}
+                  title="Thêm luồng camera mới (chọn cổng thiết bị hoặc video)"
+                >
+                  <Plus size={14} />
+                  <span>Thêm cam</span>
+                </button>
+              )}
+              {stats.cameras_online < stats.cameras_total ? (
+                <button
+                  type="button"
+                  className="primary-button cctv-quick-btn"
+                  disabled={batchOperating}
+                  onClick={() => void onStartAll()}
+                >
+                  {batchOperating ? <RefreshCw className="spin" size={14} /> : <Play size={14} />}
+                  Bật tất cả
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="secondary-button cctv-quick-btn"
+                  disabled={batchOperating}
+                  onClick={() => void onStopAll()}
+                >
+                  {batchOperating ? <RefreshCw className="spin" size={14} /> : <Square size={14} />}
+                  Tạm dừng
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Dual Layout: Camera Matrix & Live Incident Log */}
+        <div className="cctv-workspace-grid">
+          {/* Main Camera Stage */}
+          <div className="cctv-stage">
+            {layout === 'focus' && focusedCamera ? (
+              <div className="cctv-focus-layout">
+                <CCTVCameraTile
+                  camera={focusedCamera}
+                  isAlert={alertCameras.has(focusedCamera.id)}
+                  alertEvent={alertCameras.get(focusedCamera.id)}
+                  isFocused
+                  thumbnailTick={thumbnailTick}
+                  onOpen={() => onOpenCamera(focusedCamera)}
+                  onToggle={() => onToggleCamera(focusedCamera)}
+                  onCapture={() => onCaptureCamera(focusedCamera)}
+                />
+                <div className="cctv-focus-thumbnails">
+                  {cameras.map((c) => (
+                    <button
+                      key={c.id}
+                      type="button"
+                      className={`cctv-thumb-item ${c.id === focusedCamera.id ? 'active' : ''} ${alertCameras.has(c.id) ? 'has-alert' : ''}`}
+                      onClick={() => setFocusedCameraId(c.id)}
+                    >
+                      <div className="cctv-thumb-video">
+                        {c.status === 'online' ? (
+                          <img src={`/api/cameras/${c.id}/snapshot?t=${thumbnailTick}`} alt={c.name} />
+                        ) : (
+                          <div className="cctv-thumb-off">
+                            <Video size={14} />
+                          </div>
+                        )}
+                        <span className={`status-dot-inline ${c.status}`} />
+                      </div>
+                      <span>{c.name.split('·')[0].trim()}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className={`cctv-matrix-grid ${layout === 'grid4' ? 'grid-4' : 'grid-all'}`}>
+                {filteredCameras.map((camera) => (
+                  <CCTVCameraTile
+                    key={camera.id}
+                    camera={camera}
+                    isAlert={alertCameras.has(camera.id)}
+                    alertEvent={alertCameras.get(camera.id)}
+                    thumbnailTick={thumbnailTick}
+                    onOpen={() => onOpenCamera(camera)}
+                    onToggle={() => onToggleCamera(camera)}
+                    onCapture={() => onCaptureCamera(camera)}
+                  />
+                ))}
+                {!filteredCameras.length && (
+                  <EmptyState
+                    icon={CameraIcon}
+                    title="Chưa có camera trong khu vực này"
+                    text="Hãy kiểm tra bộ lọc khu vực hoặc thêm camera mới."
+                    action="Xem tất cả camera"
+                    onAction={() => setZoneFilter('all')}
+                  />
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Real-time Incident Feed (Sidebar) */}
+          <aside className="cctv-incident-feed" aria-label="Nhật ký vi phạm vừa ghi nhận">
+            <div className="incident-feed-header">
+              <div className="incident-feed-title">
+                <ShieldAlert className="incident-icon" size={18} />
+                <div>
+                  <h3>Nhật ký vi phạm trực tiếp</h3>
+                  <span>Tự động cập nhật tức thời khi phát hiện</span>
+                </div>
+              </div>
+              <button type="button" className="text-button" onClick={() => onPage('events')}>
+                Xem tất cả ({events.length})
+                <ChevronRight size={15} />
+              </button>
+            </div>
+
+            <div className="incident-feed-list">
+              {recentEvents.map((event) => (
+                <article
+                  className={`incident-feed-item ${event.status === 'new' ? 'item-new' : ''}`}
+                  key={event.id}
+                  onClick={() => onInspectEvent(event)}
+                >
+                  <div className="incident-item-thumb">
+                    {event.snapshot_url ? (
+                      <img src={event.snapshot_url} loading="lazy" alt="Bằng chứng vi phạm" />
+                    ) : (
+                      <div className="snapshot-placeholder">
+                        <CameraIcon size={16} />
+                      </div>
+                    )}
+                    <span className={`incident-severity-badge ${event.severity}`}>
+                      {percent(event.score)}
+                    </span>
+                  </div>
+
+                  <div className="incident-item-body">
+                    <div className="incident-item-top">
+                      <span className="incident-item-time">
+                        <Clock size={12} />
+                        {formatClock(event.occurred_at)}
+                        {event.repeat_count > 1 && event.last_occurred_at && (
+                          <span className="incident-time-span"> &rarr; {formatClock(event.last_occurred_at)}</span>
+                        )}
+                      </span>
+                      <div className="incident-chips-group">
+                        {event.repeat_count > 1 && (
+                          <span className="incident-repeat-pill" title={`Hành vi lặp lại ${event.repeat_count} lần`}>
+                            <Repeat size={10} />
+                            x{event.repeat_count}
+                          </span>
+                        )}
+                        <span className={`review-chip ${event.status}`}>
+                          {event.status === 'new'
+                            ? 'Mới'
+                            : event.status === 'confirmed'
+                            ? 'Đã xác nhận'
+                            : event.status === 'reviewing'
+                            ? 'Đang xem'
+                            : 'Đã hủy'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <strong className="incident-item-name">{eventViolationTitle(event)}</strong>
+                    <p className="incident-item-location">
+                      {event.camera_name.split('·')[0].trim()} · {event.zone}
+                    </p>
+
+                    {event.student_name && (
+                      <span className="incident-student-tag">
+                        <ScanFace size={12} />
+                        {event.student_name} ({event.class_name})
+                      </span>
+                    )}
+                  </div>
+                </article>
+              ))}
+
+              {!recentEvents.length && (
+                <div className="incident-feed-empty">
+                  <ShieldCheck size={28} />
+                  <strong>Chưa ghi nhận vi phạm</strong>
+                  <p>Hệ thống đang hoạt động và giám sát liên tục trên các kênh camera.</p>
+                </div>
+              )}
+            </div>
+          </aside>
+        </div>
+      </section>
+    </>
+  )
+}
+
+function CCTVCameraTile({
+  camera,
+  isAlert,
+  alertEvent,
+  isFocused = false,
+  thumbnailTick = 0,
+  onOpen,
+  onToggle,
+  onCapture,
+}: {
+  camera: Camera
+  isAlert?: boolean
+  alertEvent?: DetectionEvent
+  isFocused?: boolean
+  thumbnailTick?: number
+  onOpen: () => void
+  onToggle: () => Promise<void>
+  onCapture: () => Promise<void>
+}) {
+  const online = camera.status === 'online'
+  const [busy, setBusy] = useState(false)
+  const [capturing, setCapturing] = useState(false)
+  const [imgError, setImgError] = useState(false)
+
+  const handleToggle = async (e: React.MouseEvent) => {
+    e.stopPropagation()
+    setBusy(true)
+    try {
+      await onToggle()
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const handleCapture = async (e: React.MouseEvent) => {
+    e.stopPropagation()
+    setCapturing(true)
+    try {
+      await onCapture()
+    } finally {
+      setCapturing(false)
+    }
+  }
+
+  return (
+    <article
+      className={`cctv-tile ${online ? 'cctv-tile--online' : 'cctv-tile--offline'} ${isAlert ? 'cctv-tile--alert' : ''} ${isFocused ? 'cctv-tile--focused' : ''}`}
+      onClick={onOpen}
+      title="Bấm vào camera để mở màn hình xem trực tiếp (chuyển động)"
+    >
+      {/* CCTV Header overlay */}
+      <div className="cctv-tile-header">
+        <div className="cctv-tile-id">
+          <span className={`cctv-live-dot ${online ? 'online' : ''}`} />
+          <strong>{camera.name}</strong>
+        </div>
+        <div className="cctv-tile-meta">
+          <span className="cctv-zone-tag">{camera.zone}</span>
+          <span className="cctv-fps-tag">{online ? '● Ảnh tĩnh' : 'Tạm dừng'}</span>
+        </div>
+      </div>
+
+      {/* Video / Thumbnail Viewport (Ảnh tĩnh định kỳ) */}
+      <div className="cctv-video-wrap">
+        {online ? (
+          <div className="cctv-thumb-viewport">
+            {!imgError ? (
+              <img
+                src={`/api/cameras/${camera.id}/snapshot?t=${thumbnailTick}`}
+                alt={`Ảnh giám sát ${camera.name}`}
+                className="cctv-video-stream cctv-thumb-img"
+                onError={() => setImgError(true)}
+              />
+            ) : (
+              <div className="cctv-thumb-fallback">
+                <CameraIcon size={32} />
+                <span>Đang kết nối luồng ảnh...</span>
+              </div>
+            )}
+
+            {/* Hover overlay inviting user to watch live motion */}
+            <div className="cctv-thumb-hover-overlay">
+              <span className="cctv-watch-live-btn">
+                <Play size={16} fill="currentColor" />
+                <span>Xem luồng trực tiếp</span>
+              </span>
+            </div>
+
+            {/* Subtle camera watermark */}
+            <span className="cctv-static-tag">
+              <CameraIcon size={11} />
+              <span>Ảnh tĩnh</span>
+            </span>
+          </div>
+        ) : (
+          <div className="cctv-offline-slate">
+            <Video size={36} />
+            <strong>{camera.name}</strong>
+            <p>{camera.zone}</p>
+            <button
+              type="button"
+              className="primary-button small-btn"
+              disabled={busy}
+              onClick={handleToggle}
+            >
+              {busy ? <RefreshCw className="spin" size={14} /> : <Play size={14} />}
+              Bật camera
+            </button>
+          </div>
+        )}
+
+        {/* Red violation banner on the camera feed */}
+        {isAlert && (
+          <div className="cctv-alert-banner">
+            <AlertTriangle size={15} />
+            <span>PHÁT HIỆN VI PHẠM TẠI ĐÂY ({alertEvent ? percent(alertEvent.score) : 'Cảnh báo'})</span>
+          </div>
+        )}
+      </div>
+
+      {/* Footer controls overlay on hover */}
+      <div className="cctv-tile-footer">
+        <div className="cctv-tile-clock">
+          <Clock size={12} />
+          <span>{new Date().toLocaleTimeString('vi-VN')}</span>
+        </div>
+
+        <div className="cctv-tile-actions">
+          {online && (
+            <button
+              type="button"
+              className="cctv-action-icon"
+              title="Chụp ảnh bằng chứng"
+              disabled={capturing}
+              onClick={handleCapture}
+            >
+              {capturing ? <RefreshCw className="spin" size={14} /> : <ImagePlus size={14} />}
+            </button>
+          )}
+
+          <button
+            type="button"
+            className="cctv-action-icon"
+            title={online ? 'Dừng camera' : 'Khởi động camera'}
+            disabled={busy}
+            onClick={handleToggle}
+          >
+            {busy ? <RefreshCw className="spin" size={14} /> : online ? <Square size={14} /> : <Play size={14} />}
+          </button>
+
+          <button
+            type="button"
+            className="cctv-action-icon cctv-action-expand"
+            title="Mở màn hình giám sát trực tiếp (chuyển động)"
+            onClick={(e) => {
+              e.stopPropagation()
+              onOpen()
+            }}
+          >
+            <Maximize2 size={14} />
+          </button>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function ViolationsPage({
+  events,
+  onInspect,
+  onStatus,
+  onIdentity,
+}: {
+  events: DetectionEvent[]
+  onInspect: (event: DetectionEvent) => void
+  onStatus: (event: DetectionEvent, status: DetectionEvent['status'], note?: string) => void
+  onIdentity: (event: DetectionEvent, status: 'verified' | 'rejected') => void
+}) {
+  const [statusFilter, setStatusFilter] = useState<'all' | DetectionEvent['status']>('all')
+  const [searchTerm, setSearchTerm] = useState('')
+  const [severityFilter, setSeverityFilter] = useState<'all' | 'high' | 'medium' | 'low'>('all')
+
+  const filtered = useMemo(() => {
+    return events.filter((ev) => {
+      if (statusFilter !== 'all' && ev.status !== statusFilter) return false
+      if (severityFilter !== 'all' && ev.severity !== severityFilter) return false
+      if (searchTerm.trim()) {
+        const query = searchTerm.toLowerCase()
+        const text = `${ev.camera_name} ${ev.zone} ${ev.student_name ?? ''} ${ev.class_name ?? ''}`.toLowerCase()
+        if (!text.includes(query)) return false
+      }
+      return true
+    })
+  }, [events, statusFilter, severityFilter, searchTerm])
+
+  const counts = useMemo(() => {
+    return {
+      all: events.length,
+      new: events.filter((e) => e.status === 'new').length,
+      reviewing: events.filter((e) => e.status === 'reviewing').length,
+      confirmed: events.filter((e) => e.status === 'confirmed').length,
+      dismissed: events.filter((e) => e.status === 'dismissed').length,
+    }
+  }, [events])
+
+  return (
+    <section className="page-section">
+      {/* Overview bar */}
+      <div className="violations-header-bar">
+        <div>
+          <h2>Sổ theo dõi & Danh sách vi phạm ({filtered.length} vụ việc)</h2>
+          <p>Lưu trữ hình ảnh bằng chứng, nhật ký thời gian và kết quả xác minh kỷ luật học sinh.</p>
+        </div>
+      </div>
+
+      {/* Filter toolbar */}
+      <div className="violations-filter-panel">
+        <div className="filter-status-tabs">
+          {(['all', 'new', 'reviewing', 'confirmed', 'dismissed'] as const).map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              className={`filter-tab-btn ${statusFilter === tab ? 'active' : ''}`}
+              onClick={() => setStatusFilter(tab)}
+            >
+              {
+                {
+                  all: 'Tất cả vi phạm',
+                  new: 'Mới ghi nhận',
+                  reviewing: 'Đang xác minh',
+                  confirmed: 'Đã xác nhận kỷ luật',
+                  dismissed: 'Đã hủy / Bỏ qua',
+                }[tab]
+              }
+              <span className="tab-count-badge">{counts[tab]}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="filter-controls-row">
+          <div className="search-box">
+            <Search size={16} />
+            <input
+              type="text"
+              placeholder="Tìm theo khu vực, vị trí camera hoặc tên học sinh…"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+            {searchTerm && (
+              <button type="button" className="clear-search" onClick={() => setSearchTerm('')}>
+                <X size={14} />
+              </button>
+            )}
+          </div>
+
+          <div className="severity-filter-btns">
+            <button
+              type="button"
+              className={`chip-btn ${severityFilter === 'all' ? 'active' : ''}`}
+              onClick={() => setSeverityFilter('all')}
+            >
+              Tất cả mức độ
+            </button>
+            <button
+              type="button"
+              className={`chip-btn chip-btn--high ${severityFilter === 'high' ? 'active' : ''}`}
+              onClick={() => setSeverityFilter('high')}
+            >
+              Mức cao (&ge;86%)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Violation Card List */}
+      <div className="violations-grid">
+        {filtered.map((event) => (
+          <article className="violation-record-card" key={event.id}>
+            {/* Snapshot */}
+            <div className="violation-thumb-wrap" onClick={() => onInspect(event)}>
+              {event.snapshot_url ? (
+                <img src={event.snapshot_url} loading="lazy" alt="Bằng chứng vi phạm" />
+              ) : (
+                <div className="snapshot-placeholder">
+                  <CameraIcon size={24} />
+                </div>
+              )}
+              <span className="violation-zoom-hint">
+                <Eye size={13} />
+                Xem hồ sơ
+              </span>
+              <span className={`violation-score-pill ${event.severity}`}>
+                {percent(event.score)}
+              </span>
+            </div>
+
+            {/* Content */}
+            <div className="violation-content">
+              <div className="violation-meta-top">
+                <div className="violation-time-tag">
+                  <Clock size={13} />
+                  <span>
+                    {formatTime(event.occurred_at)}
+                    {event.repeat_count > 1 && event.last_occurred_at && (
+                      <span className="violation-last-clock"> (Gần nhất: {formatClock(event.last_occurred_at)})</span>
+                    )}
+                  </span>
+                </div>
+                <div className="violation-chips-wrap">
+                  {event.repeat_count > 1 && (
+                    <span className="violation-repeat-badge" title={`Phát hiện lặp lại ${event.repeat_count} lần`}>
+                      <Repeat size={12} />
+                      Tái diễn {event.repeat_count} lần
+                    </span>
+                  )}
+                  <span className={`review-chip ${event.status}`}>
+                    {event.status === 'new'
+                      ? 'Chưa xử lý'
+                      : event.status === 'confirmed'
+                      ? 'Đã xác nhận'
+                      : event.status === 'reviewing'
+                      ? 'Đang kiểm tra'
+                      : 'Đã hủy'}
+                  </span>
+                </div>
+              </div>
+
+              <h3 className="violation-title" onClick={() => onInspect(event)}>
+                {eventViolationTitle(event)}
+              </h3>
+
+              <p className="violation-location">
+                <strong>{event.camera_name}</strong> · {event.zone}
+              </p>
+
+              {/* Student identification */}
+              {event.student_name ? (
+                <div className={`identity-suggestion ${event.identity_status}`}>
+                  <ScanFace size={18} />
+                  <div>
+                    <strong>{event.student_name}</strong>
+                    <span>Lớp {event.class_name || 'Chưa rõ'} · Mã HS: {event.student_id ?? 'N/A'}</span>
+                  </div>
+                  {event.identity_status === 'possible_match' && (
+                    <div className="identity-actions">
+                      <button
+                        type="button"
+                        className="small-button confirm"
+                        onClick={() => onIdentity(event, 'verified')}
+                        title="Xác nhận đúng học sinh này"
+                      >
+                        <Check size={14} />
+                      </button>
+                      <button
+                        type="button"
+                        className="small-button dismiss"
+                        onClick={() => onIdentity(event, 'rejected')}
+                        title="Không phải học sinh này"
+                      >
+                        <X size={14} />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="identity-suggestion unknown">
+                  <ShieldAlert size={16} />
+                  <div>
+                    <strong>Chưa xác định danh tính</strong>
+                    <span>Cần giám thị xác minh trực tiếp</span>
+                  </div>
+                </div>
+              )}
+
+              {/* Note if any */}
+              {event.note && (
+                <div className="violation-note-box">
+                  <FileText size={13} />
+                  <span>{event.note}</span>
+                </div>
+              )}
+
+              {/* Signal metrics */}
+              <div className="violation-signals-row">
+                <div className="signal-item">
+                  <span>Thiết bị</span>
+                  <strong>{percent(event.signals.device)}</strong>
+                </div>
+                <div className="signal-item">
+                  <span>Tay–miệng</span>
+                  <strong>{percent(event.signals.hand_mouth)}</strong>
+                </div>
+                <div className="signal-item">
+                  <span>Làn khói</span>
+                  <strong>{percent(event.signals.smoke)}</strong>
+                </div>
+              </div>
+
+              {/* Action buttons */}
+              <div className="violation-card-actions">
+                <button
+                  type="button"
+                  className="secondary-button action-btn"
+                  onClick={() => onInspect(event)}
+                >
+                  <FileCheck2 size={15} />
+                  Chi tiết bằng chứng
+                </button>
+
+                {event.status !== 'confirmed' && (
+                  <button
+                    type="button"
+                    className="primary-button action-btn"
+                    onClick={() => onStatus(event, 'confirmed')}
+                  >
+                    <Check size={15} />
+                    Xác nhận
+                  </button>
+                )}
+
+                {event.status !== 'dismissed' && (
+                  <button
+                    type="button"
+                    className="secondary-button dismiss-btn"
+                    onClick={() => onStatus(event, 'dismissed')}
+                    title="Bỏ qua / Báo sai"
+                  >
+                    <X size={15} />
+                  </button>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+
+        {!filtered.length && (
+          <EmptyState
+            icon={ShieldCheck}
+            title="Không có hồ sơ vi phạm phù hợp"
+            text="Không tìm thấy bản ghi vi phạm nào theo tiêu chí tìm kiếm và bộ lọc hiện tại."
+          />
+        )}
+      </div>
+    </section>
+  )
+}
+
+function EventDetailModal({
+  event,
+  onClose,
+  onStatus,
+  onIdentity,
+}: {
+  event: DetectionEvent
+  onClose: () => void
+  onStatus: (status: DetectionEvent['status'], note?: string) => Promise<void>
+  onIdentity: (status: 'verified' | 'rejected') => Promise<void>
+}) {
+  const [noteText, setNoteText] = useState(event.note ?? '')
+  const [savingNote, setSavingNote] = useState(false)
+  const [noteSaved, setNoteSaved] = useState(false)
+
+  const handleSaveNote = async () => {
+    setSavingNote(true)
+    try {
+      await onStatus(event.status, noteText)
+      setNoteSaved(true)
+      setTimeout(() => setNoteSaved(false), 2500)
+    } finally {
+      setSavingNote(false)
+    }
+  }
+
+  const handlePrint = () => {
+    window.print()
+  }
+
+  return (
+    <div
+      className="modal-backdrop"
+      role="presentation"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}
+    >
+      <div className="modal event-inspect-modal" role="dialog" aria-modal="true">
+        <div className="modal-header">
+          <div>
+            <span className="school-eyebrow">Hồ sơ bằng chứng vi phạm #{event.id.slice(0, 8)}</span>
+            <h2>{eventViolationTitle(event)}</h2>
+            <p>
+              {event.camera_name} · {event.zone} · {formatTime(event.occurred_at)}
+            </p>
+          </div>
+          <button className="icon-button" onClick={onClose} aria-label="Đóng">
+            <X />
+          </button>
+        </div>
+
+        <div className="event-inspect-body">
+          {/* Large Focused Evidence Image */}
+          <div className="event-inspect-media">
+            {event.snapshot_url ? (
+              <img src={event.snapshot_url} alt="Ảnh bằng chứng rõ nét đối tượng" />
+            ) : (
+              <div className="snapshot-placeholder">
+                <CameraIcon size={48} />
+                <span>Không có ảnh bằng chứng</span>
+              </div>
+            )}
+            <div className="media-caption">
+              <span>Ảnh trích xuất tự động từ camera khi phát hiện hành vi</span>
+              <strong>Mức độ xác thực: {percent(event.score)}</strong>
+            </div>
+          </div>
+
+          {/* Details & Disciplinary Actions */}
+          <div className="event-inspect-info">
+            <div className="info-block">
+              <h3>Thông tin đối tượng & địa điểm</h3>
+              <table className="info-table">
+                <tbody>
+                  <tr>
+                    <th>Thời gian ghi nhận:</th>
+                    <td>
+                      {formatTime(event.occurred_at)}
+                      {event.repeat_count > 1 && event.last_occurred_at && (
+                        <div>
+                          <small style={{ color: 'var(--text-muted)' }}>
+                            Tái diễn lần gần nhất: {formatTime(event.last_occurred_at)}
+                          </small>
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                  {event.repeat_count > 1 && (
+                    <tr>
+                      <th>Tần suất vi phạm:</th>
+                      <td>
+                        <span className="violation-repeat-badge">
+                          <Repeat size={13} /> Tái diễn {event.repeat_count} lần (Hệ thống tự động gom nhóm)
+                        </span>
+                      </td>
+                    </tr>
+                  )}
+                  <tr>
+                    <th>Vị trí camera:</th>
+                    <td>{event.camera_name} ({event.zone})</td>
+                  </tr>
+                  <tr>
+                    <th>Học sinh đối soát:</th>
+                    <td>
+                      {event.student_name ? (
+                        <strong>
+                          {event.student_name} - Lớp {event.class_name}
+                        </strong>
+                      ) : (
+                        <em>Chưa rõ danh tính (cần đối soát trực tiếp)</em>
+                      )}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Trạng thái hồ sơ:</th>
+                    <td>
+                      <span className={`review-chip ${event.status}`}>
+                        {event.status === 'confirmed'
+                          ? 'Đã xác nhận vi phạm'
+                          : event.status === 'new'
+                          ? 'Mới ghi nhận'
+                          : event.status === 'reviewing'
+                          ? 'Đang kiểm tra'
+                          : 'Đã hủy'}
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Disciplinary note editor */}
+            <div className="info-block">
+              <h3>Ghi chú xử lý của giám thị / BGH</h3>
+              <textarea
+                className="note-textarea"
+                rows={3}
+                placeholder="Nhập ghi chú xử lý kỷ luật (Ví dụ: Đã mời phụ huynh lên làm việc, lập biên bản nhắc nhở...)"
+                value={noteText}
+                onChange={(e) => setNoteText(e.target.value)}
+              />
+              <div className="note-action-bar">
+                <button
+                  type="button"
+                  className="secondary-button small-btn"
+                  disabled={savingNote}
+                  onClick={() => void handleSaveNote()}
+                >
+                  {savingNote ? <RefreshCw className="spin" size={13} /> : <FileText size={13} />}
+                  {noteSaved ? 'Đã lưu ghi chú' : 'Lưu ghi chú'}
+                </button>
+                <button type="button" className="secondary-button small-btn" onClick={handlePrint}>
+                  <Printer size={13} />
+                  In biên bản
+                </button>
+              </div>
+            </div>
+
+            {/* Quick status actions */}
+            <div className="modal-actions-inspect">
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={() => {
+                  void onStatus('dismissed')
+                  onClose()
+                }}
+              >
+                Hủy bỏ hồ sơ
+              </button>
+              <button
+                type="button"
+                className="primary-button"
+                onClick={() => {
+                  void onStatus('confirmed', noteText)
+                  onClose()
+                }}
+              >
+                <Check size={16} />
+                Xác nhận vi phạm kỷ luật
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function CamerasPage({
+  cameras,
+  sources,
+  cameraPermission,
+  onRequestCameraPermission,
+  onAdd,
+  onEdit,
+  onOpen,
+  onAction,
+}: {
+  cameras: Camera[]
+  sources: CameraSource[]
+  cameraPermission?: 'prompt' | 'granted' | 'denied'
+  onRequestCameraPermission?: () => Promise<void>
+  onAdd: () => void
+  onEdit: (camera: Camera) => void
+  onOpen: (camera: Camera) => void
+  onAction: (camera: Camera, action: 'start' | 'stop' | 'delete') => Promise<void> | void
+}) {
+  const [deleteTarget, setDeleteTarget] = useState<Camera | null>(null)
+  const [deleteBusy, setDeleteBusy] = useState(false)
+
+  const isAvailable = (camera: Camera) => {
+    if (/^rtsps?:\/\//.test(camera.source) || /^https?:\/\//.test(camera.source)) return true
+    return sources.find((source) => source.value === camera.source)?.available ?? false
+  }
+
+  const remove = async () => {
+    if (!deleteTarget) return
+    setDeleteBusy(true)
+    try {
+      await onAction(deleteTarget, 'delete')
+      setDeleteTarget(null)
+    } finally {
+      setDeleteBusy(false)
+    }
+  }
+
+  return (
+    <section className="page-section">
+      <div className="section-toolbar">
+        <div>
+          <h2>Danh sách camera ({cameras.length} kênh cấu hình)</h2>
+          <p>Quản lý các nguồn camera IP trường học, cổng RTSP và webcam giám sát.</p>
+        </div>
+        <div className="toolbar-btn-group">
+          {cameraPermission !== 'granted' && onRequestCameraPermission && (
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => void onRequestCameraPermission()}
+              title="Bấm để cấp quyền truy cập camera trên thiết bị"
+            >
+              <Video size={15} />
+              Cho phép Camera thiết bị
+            </button>
+          )}
+          <button className="primary-button" onClick={onAdd}>
+            <Plus />
+            Thêm camera mới
+          </button>
+        </div>
+      </div>
+
+      <div className="full-camera-grid">
+        {cameras.map((camera) => {
+          const available = isAvailable(camera)
+          const running = camera.status === 'online' || camera.status === 'starting'
+          return (
+            <article className="camera-card" key={camera.id}>
+              <div className="camera-card-top" onClick={() => onOpen(camera)}>
+                <div className="video-frame">
+                  {running ? (
+                    <div className="camera-thumb-wrap">
+                      <img src={`/api/cameras/${camera.id}/snapshot`} alt={camera.name} className="camera-thumb-img" />
+                      <span className="camera-static-chip">● Ảnh tĩnh</span>
+                    </div>
+                  ) : (
+                    <div className="video-placeholder">
+                      <Video size={28} />
+                      <span>{camera.status === 'error' ? camera.error : 'Đang tạm dừng'}</span>
+                    </div>
+                  )}
+                  <span className={`status-chip ${camera.status}`}>
+                    <span />
+                    {running ? 'Trực tuyến' : 'Tạm dừng'}
+                  </span>
+                  {running && <span className="fps">{camera.fps.toFixed(1)} FPS</span>}
+                </div>
+              </div>
+
+              <div className="camera-details">
+                <div className="camera-title-row">
+                  <strong>{camera.name}</strong>
+                  <span className="camera-zone-pill">{camera.zone}</span>
+                </div>
+
+                <dl>
+                  <div>
+                    <dt>Nguồn cấp</dt>
+                    <dd title={camera.source}>{camera.source.split('/').at(-1) ?? camera.source}</dd>
+                  </div>
+                  <div>
+                    <dt>Độ nhạy</dt>
+                    <dd>{percent(camera.min_score)}</dd>
+                  </div>
+                  <div>
+                    <dt>Tần suất quét</dt>
+                    <dd>1/{camera.process_every_n} khung hình</dd>
+                  </div>
+                </dl>
+
+                <div className="card-actions">
+                  {running ? (
+                    <button className="secondary-button" onClick={() => onAction(camera, 'stop')}>
+                      <Square size={14} /> Dừng
+                    </button>
+                  ) : (
+                    <button
+                      className="primary-button"
+                      disabled={!available}
+                      onClick={() => onAction(camera, 'start')}
+                    >
+                      <Play size={14} /> Bật camera
+                    </button>
+                  )}
+                  <button
+                    className="icon-button"
+                    onClick={() => onOpen(camera)}
+                    title="Mở màn hình giám sát"
+                  >
+                    <Maximize2 size={15} />
+                  </button>
+                  <button
+                    className="icon-button"
+                    onClick={() => onEdit(camera)}
+                    title="Đổi nguồn luồng / Cấu hình camera"
+                  >
+                    <Settings2 size={15} />
+                  </button>
+                  <button
+                    className="icon-button danger"
+                    onClick={() => setDeleteTarget(camera)}
+                    aria-label={`Xóa ${camera.name}`}
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                </div>
+              </div>
+            </article>
+          )
+        })}
+
+        {!cameras.length && (
+          <EmptyState
+            icon={CameraIcon}
+            title="Chưa có nguồn camera"
+            text="Thêm camera IP/RTSP hoặc USB để bắt đầu theo dõi."
+            action="Thêm nguồn"
+            onAction={onAdd}
+          />
+        )}
+      </div>
+
+      {deleteTarget && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget && !deleteBusy) setDeleteTarget(null)
+          }}
+        >
+          <div className="modal confirm-modal" role="alertdialog">
+            <span className="confirm-icon">
+              <AlertTriangle />
+            </span>
+            <h2>Xóa camera khỏi hệ thống?</h2>
+            <p>
+              Camera <strong>{deleteTarget.name}</strong> sẽ bị gỡ bỏ khỏi cấu hình giám sát. Dữ liệu các sự kiện vi phạm trước đây vẫn được giữ nguyên trong cơ sở dữ liệu.
+            </p>
+            <div className="modal-actions">
+              <button className="secondary-button" disabled={deleteBusy} onClick={() => setDeleteTarget(null)}>
+                Hủy
+              </button>
+              <button className="danger-button" disabled={deleteBusy} onClick={() => void remove()}>
+                {deleteBusy ? <RefreshCw className="spin" /> : <Trash2 />}
+                {deleteBusy ? 'Đang xóa…' : 'Xóa camera'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}
+
+function StudentsPage({
+  students,
+  recognitionEnabled,
+  onAdd,
+  onCompare,
+  onDelete,
+}: {
+  students: Student[]
+  recognitionEnabled: boolean
+  onAdd: () => void
+  onCompare: () => void
+  onDelete: (student: Student) => void
+}) {
+  return (
+    <section className="page-section">
+      <div className={`privacy-banner ${recognitionEnabled ? 'enabled' : ''}`}>
+        <ScanFace aria-hidden="true" />
+        <div>
+          <strong>Đối chiếu nhận diện khuôn mặt học sinh</strong>
+          <p>Hệ thống chỉ đối sánh danh tính khi phát hiện có sự vi phạm để phục vụ công tác kỷ luật học đường.</p>
+        </div>
+        <span>{recognitionEnabled ? 'Đang hoạt động' : 'Tạm dừng đối sánh'}</span>
+      </div>
+
+      <div className="section-toolbar">
+        <div>
+          <h2>Danh bạ học sinh ({students.length} hồ sơ)</h2>
+          <p>Hồ sơ lưu trữ hình ảnh nhận diện được bảo vệ trong hệ thống nội bộ nhà trường.</p>
+        </div>
+        <div className="toolbar-btn-group">
+          <button type="button" className="secondary-button" onClick={onCompare}>
+            <ScanFace size={16} />
+            Kiểm tra nhận diện
+          </button>
+          <button type="button" className="primary-button" onClick={onAdd}>
+            <UserRoundPlus size={16} />
+            Thêm học sinh
+          </button>
+        </div>
+      </div>
+
+      <div className="student-grid">
+        {students.map((student) => (
+          <article className="student-card" key={student.id}>
+            <img src={student.face_image_url} loading="lazy" alt={`Ảnh học sinh ${student.full_name}`} />
+            <div>
+              <span className="student-code">{student.student_code}</span>
+              <h3>{student.full_name}</h3>
+              <p>Lớp {student.class_name}</p>
+              <small>Ngày đăng ký: {formatTime(student.created_at)}</small>
+            </div>
+            <button
+              className="icon-button danger"
+              onClick={() => onDelete(student)}
+              aria-label={`Xóa hồ sơ ${student.full_name}`}
+            >
+              <Trash2 size={16} />
+            </button>
+          </article>
+        ))}
+
+        {!students.length && (
+          <EmptyState
+            icon={UsersRound}
+            title="Chưa có hồ sơ học sinh"
+            text="Đăng ký hồ sơ học sinh với ảnh chụp rõ nét để hỗ trợ gợi ý danh tính khi phát hiện vi phạm."
+            action="Thêm học sinh"
+            onAction={onAdd}
+          />
+        )}
+      </div>
+    </section>
+  )
+}
+
+function EmptyState({
+  icon: Icon,
+  title,
+  text,
+  action,
+  onAction,
+}: {
+  icon: typeof CameraIcon
+  title: string
+  text: string
+  action?: string
+  onAction?: () => void
+}) {
+  return (
+    <div className="empty-state">
+      <span>
+        <Icon aria-hidden="true" />
+      </span>
+      <strong>{title}</strong>
+      <p>{text}</p>
+      {action && (
+        <button className="secondary-button" onClick={onAction}>
+          {action}
+        </button>
+      )}
+    </div>
+  )
+}
+
+function AddCameraModal({
+  sources,
+  onClose,
+  onSubmit,
+}: {
+  sources: CameraSource[]
+  onClose: () => void
+  onSubmit: (payload: Omit<Camera, 'status' | 'fps' | 'last_seen' | 'error'>) => Promise<void>
+}) {
+  const [zone, setZone] = useState('')
+  const [selectedPort, setSelectedPort] = useState('0')
+  const [customRtsp, setCustomRtsp] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const quickZones = [
+    'Cổng trường chính',
+    'Cầu thang bộ nhà C',
+    'Hành lang tầng 2 nhà A',
+    'Khuôn viên sân trường',
+    'Tường rào sau trường',
+    'Nhà xe học sinh',
+    'Khu vệ sinh nam',
+    'Phòng học 10A1',
+  ]
+
+  const portChoices = [
+    { value: '0', label: 'Cổng 0 · Webcam chính thiết bị', group: 'Cổng thiết bị' },
+    { value: '1', label: 'Cổng 1 · Camera USB phụ 1', group: 'Cổng thiết bị' },
+    { value: '2', label: 'Cổng 2 · Camera USB phụ 2', group: 'Cổng thiết bị' },
+    { value: '3', label: 'Cổng 3 · Camera USB phụ 3', group: 'Cổng thiết bị' },
+    { value: 'data/demo/positive/student_cigarette_wall_wide_7244634.mp4', label: 'Video demo · Tường rào sau trường', group: 'Video mô phỏng' },
+    { value: 'data/demo/positive/student_cigarette_stairs_wide_7231659.mp4', label: 'Video demo · Cầu thang bộ nhà C', group: 'Video mô phỏng' },
+    { value: 'data/demo/positive/student_vape_park_wide_2340470.mp4', label: 'Video demo · Sân trường trung tâm', group: 'Video mô phỏng' },
+    { value: 'data/demo/positive/student_vape_backpack_wide_2340431.mp4', label: 'Video demo · Hành lang tòa nhà A', group: 'Video mô phỏng' },
+    { value: 'data/demo/vietnamese_students/pexels_vietnamese_students_classroom_37777213.mp4', label: 'Video demo · Phòng học 10A1', group: 'Video mô phỏng' },
+    { value: 'rtsp', label: 'Cổng IP / RTSP (Camera mạng trường học)', group: 'Mạng trường' },
+  ]
+
+  const submit = async () => {
+    const trimmedZone = zone.trim()
+    if (!trimmedZone) {
+      setError('Vui lòng nhập hoặc chọn tên khu vực cần giám sát')
+      return
+    }
+    const finalSource = selectedPort === 'rtsp' ? customRtsp.trim() : selectedPort
+    if (selectedPort === 'rtsp' && !finalSource) {
+      setError('Vui lòng nhập địa chỉ luồng RTSP (ví dụ: rtsp://192.168.1.100:554/stream)')
+      return
+    }
+
+    setBusy(true)
+    setError(null)
+    try {
+      const cleanSlug = trimmedZone
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 20) || 'cam'
+      const id = `${cleanSlug}-${Date.now().toString(36).slice(-4)}`
+      const name = `CAM · ${trimmedZone}`
+
+      await onSubmit({
+        id,
+        name,
+        zone: trimmedZone,
+        source: finalSource,
+        enabled: true,
+        process_every_n: 2,
+        min_score: 0.65,
+      })
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Không thể lưu kênh camera')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="modal simple-cam-modal" role="dialog" aria-modal="true">
+        <div className="modal-header">
+          <div>
+            <span className="school-eyebrow">Quản lý kênh camera trường học</span>
+            <h2>Thêm camera giám sát mới</h2>
+            <p>Chỉ cần 2 thông tin: Tên khu vực và Chọn cổng kết nối camera.</p>
+          </div>
+          <button className="icon-button" onClick={onClose} aria-label="Đóng">
+            <X />
+          </button>
+        </div>
+
+        <form onSubmit={(e) => { e.preventDefault(); void submit() }}>
+          {/* 1. Tên khu vực */}
+          <div className="simple-cam-field">
+            <label htmlFor="cam-zone-input">
+              <strong>1. Tên khu vực giám sát</strong>
+              <span className="required-star">*</span>
+            </label>
+            <input
+              id="cam-zone-input"
+              type="text"
+              required
+              autoFocus
+              placeholder="Ví dụ: Khuôn viên sân trường, Cầu thang bộ nhà C..."
+              value={zone}
+              onChange={(e) => setZone(e.target.value)}
+              className="simple-input"
+            />
+            {/* Quick suggestion pills */}
+            <div className="quick-zone-chips">
+              <span className="quick-label">Gợi ý nhanh:</span>
+              {quickZones.map((z) => (
+                <button
+                  key={z}
+                  type="button"
+                  className={`quick-zone-chip ${zone === z ? 'active' : ''}`}
+                  onClick={() => setZone(z)}
+                >
+                  {z}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 2. Chọn port */}
+          <div className="simple-cam-field">
+            <label htmlFor="cam-port-select">
+              <strong>2. Chọn cổng camera / Nguồn kết nối</strong>
+              <span className="required-star">*</span>
+            </label>
+            <select
+              id="cam-port-select"
+              value={selectedPort}
+              onChange={(e) => setSelectedPort(e.target.value)}
+              className="simple-select"
+            >
+              <optgroup label="Cổng thiết bị phần cứng (USB / Webcam)">
+                {portChoices.filter((p) => p.group === 'Cổng thiết bị').map((p) => (
+                  <option key={p.value} value={p.value}>{p.label}</option>
+                ))}
+              </optgroup>
+              <optgroup label="Video mô phỏng học đường (Kiểm thử demo)">
+                {portChoices.filter((p) => p.group === 'Video mô phỏng').map((p) => (
+                  <option key={p.value} value={p.value}>{p.label}</option>
+                ))}
+              </optgroup>
+              <optgroup label="Cổng mạng trường học">
+                <option value="rtsp">Cổng IP / Luồng RTSP (Địa chỉ mạng)</option>
+              </optgroup>
+            </select>
+
+            {selectedPort === 'rtsp' && (
+              <div className="rtsp-inline-field">
+                <label>
+                  Địa chỉ URL luồng RTSP kèm cổng mạng:
+                  <input
+                    type="url"
+                    required
+                    placeholder="rtsp://192.168.1.100:554/stream"
+                    value={customRtsp}
+                    onChange={(e) => setCustomRtsp(e.target.value)}
+                    className="simple-input"
+                  />
+                </label>
+              </div>
+            )}
+          </div>
+
+          {error && <div className="form-error">{error}</div>}
+
+          <div className="modal-actions">
+            <button type="button" className="secondary-button" onClick={onClose}>
+              Hủy
+            </button>
+            <button type="submit" className="primary-button" disabled={busy}>
+              {busy ? <RefreshCw className="spin" size={15} /> : <Plus size={15} />}
+              <span>Thêm kênh camera</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
+
+function EditCameraModal({
+  camera,
+  sources,
+  onClose,
+  onSubmit,
+}: {
+  camera: Camera
+  sources: CameraSource[]
+  onClose: () => void
+  onSubmit: (payload: Partial<Omit<Camera, 'id' | 'status' | 'fps' | 'last_seen' | 'error'>>) => Promise<void>
+}) {
+  const [zone, setZone] = useState(camera.zone)
+  const isRtsp = /^(rtsps?|https?):\/\//i.test(camera.source)
+  const [selectedPort, setSelectedPort] = useState(isRtsp ? 'rtsp' : camera.source)
+  const [customRtsp, setCustomRtsp] = useState(isRtsp ? camera.source : '')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const quickZones = [
+    'Cổng trường chính',
+    'Cầu thang bộ nhà C',
+    'Hành lang tầng 2 nhà A',
+    'Khuôn viên sân trường',
+    'Tường rào sau trường',
+    'Nhà xe học sinh',
+    'Khu vệ sinh nam',
+    'Phòng học 10A1',
+  ]
+
+  const portChoices = [
+    { value: '0', label: 'Cổng 0 · Webcam chính thiết bị', group: 'Cổng thiết bị' },
+    { value: '1', label: 'Cổng 1 · Camera USB phụ 1', group: 'Cổng thiết bị' },
+    { value: '2', label: 'Cổng 2 · Camera USB phụ 2', group: 'Cổng thiết bị' },
+    { value: '3', label: 'Cổng 3 · Camera USB phụ 3', group: 'Cổng thiết bị' },
+    { value: 'data/demo/positive/student_cigarette_wall_wide_7244634.mp4', label: 'Video demo · Tường rào sau trường', group: 'Video mô phỏng' },
+    { value: 'data/demo/positive/student_cigarette_stairs_wide_7231659.mp4', label: 'Video demo · Cầu thang bộ nhà C', group: 'Video mô phỏng' },
+    { value: 'data/demo/positive/student_vape_park_wide_2340470.mp4', label: 'Video demo · Sân trường trung tâm', group: 'Video mô phỏng' },
+    { value: 'data/demo/positive/student_vape_backpack_wide_2340431.mp4', label: 'Video demo · Hành lang tòa nhà A', group: 'Video mô phỏng' },
+    { value: 'data/demo/vietnamese_students/pexels_vietnamese_students_classroom_37777213.mp4', label: 'Video demo · Phòng học 10A1', group: 'Video mô phỏng' },
+    { value: 'rtsp', label: 'Cổng IP / RTSP (Camera mạng trường học)', group: 'Mạng trường' },
+  ]
+
+  const submit = async () => {
+    const trimmedZone = zone.trim()
+    if (!trimmedZone) {
+      setError('Vui lòng nhập tên khu vực cần giám sát')
+      return
+    }
+    const finalSource = selectedPort === 'rtsp' ? customRtsp.trim() : selectedPort
+    if (selectedPort === 'rtsp' && !finalSource) {
+      setError('Vui lòng nhập địa chỉ luồng RTSP')
+      return
+    }
+
+    setBusy(true)
+    setError(null)
+    try {
+      await onSubmit({
+        zone: trimmedZone,
+        name: `CAM · ${trimmedZone}`,
+        source: finalSource,
+      })
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Không thể lưu thay đổi')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="modal simple-cam-modal" role="dialog" aria-modal="true">
+        <div className="modal-header">
+          <div>
+            <span className="school-eyebrow">Cấu hình luồng camera ({camera.name})</span>
+            <h2>Đổi cổng & khu vực camera</h2>
+            <p>Chỉ cần 2 thông tin: Tên khu vực và Chọn cổng kết nối camera.</p>
+          </div>
+          <button className="icon-button" onClick={onClose} aria-label="Đóng">
+            <X />
+          </button>
+        </div>
+
+        <form onSubmit={(e) => { e.preventDefault(); void submit() }}>
+          {/* 1. Tên khu vực */}
+          <div className="simple-cam-field">
+            <label htmlFor="edit-cam-zone-input">
+              <strong>1. Tên khu vực giám sát</strong>
+              <span className="required-star">*</span>
+            </label>
+            <input
+              id="edit-cam-zone-input"
+              type="text"
+              required
+              value={zone}
+              onChange={(e) => setZone(e.target.value)}
+              className="simple-input"
+            />
+            <div className="quick-zone-chips">
+              <span className="quick-label">Gợi ý nhanh:</span>
+              {quickZones.map((z) => (
+                <button
+                  key={z}
+                  type="button"
+                  className={`quick-zone-chip ${zone === z ? 'active' : ''}`}
+                  onClick={() => setZone(z)}
+                >
+                  {z}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 2. Chọn port */}
+          <div className="simple-cam-field">
+            <label htmlFor="edit-cam-port-select">
+              <strong>2. Chọn cổng camera / Nguồn kết nối</strong>
+              <span className="required-star">*</span>
+            </label>
+            <select
+              id="edit-cam-port-select"
+              value={selectedPort}
+              onChange={(e) => setSelectedPort(e.target.value)}
+              className="simple-select"
+            >
+              <optgroup label="Cổng thiết bị phần cứng (USB / Webcam)">
+                {portChoices.filter((p) => p.group === 'Cổng thiết bị').map((p) => (
+                  <option key={p.value} value={p.value}>{p.label}</option>
+                ))}
+              </optgroup>
+              <optgroup label="Video mô phỏng học đường (Kiểm thử demo)">
+                {portChoices.filter((p) => p.group === 'Video mô phỏng').map((p) => (
+                  <option key={p.value} value={p.value}>{p.label}</option>
+                ))}
+              </optgroup>
+              <optgroup label="Cổng mạng trường học">
+                <option value="rtsp">Cổng IP / Luồng RTSP (Địa chỉ mạng)</option>
+              </optgroup>
+            </select>
+
+            {selectedPort === 'rtsp' && (
+              <div className="rtsp-inline-field">
+                <label>
+                  Địa chỉ URL luồng RTSP kèm cổng mạng:
+                  <input
+                    type="url"
+                    required
+                    placeholder="rtsp://192.168.1.100:554/stream"
+                    value={customRtsp}
+                    onChange={(e) => setCustomRtsp(e.target.value)}
+                    className="simple-input"
+                  />
+                </label>
+              </div>
+            )}
+          </div>
+
+          {error && <div className="form-error">{error}</div>}
+
+          <div className="modal-actions">
+            <button type="button" className="secondary-button" onClick={onClose}>
+              Hủy
+            </button>
+            <button type="submit" className="primary-button" disabled={busy}>
+              {busy ? <RefreshCw className="spin" size={15} /> : <Check size={15} />}
+              <span>Lưu thay đổi</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
+
+function AddStudentModal({
+  onClose,
+  onSubmit,
+}: {
+  onClose: () => void
+  onSubmit: (form: FormData) => Promise<void>
+}) {
+  const [fullName, setFullName] = useState('')
+  const [className, setClassName] = useState('')
+  const [mode, setMode] = useState<'camera' | 'upload'>('camera')
+  const [faceImage, setFaceImage] = useState<File | null>(null)
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [webcamActive, setWebcamActive] = useState(false)
+  const [webcamError, setWebcamError] = useState<string | null>(null)
+  const [sampleStudents, setSampleStudents] = useState<SampleStudentTemplate[]>([])
+  const [compareResult, setCompareResult] = useState<FaceCompareResult | null>(null)
+  const [comparing, setComparing] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+
+  const videoRef = useRef<HTMLVideoElement | null>(null)
+  const streamRef = useRef<MediaStream | null>(null)
+
+  // Load sample templates on mount
+  useEffect(() => {
+    void api.sampleStudents().then(setSampleStudents).catch(() => {})
+  }, [])
+
+  // Cleanup webcam stream on unmount
+  useEffect(() => {
+    return () => {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((t) => t.stop())
+        streamRef.current = null
+      }
+    }
+  }, [])
+
+  const startWebcam = async () => {
+    setError(null)
+    setWebcamError(null)
+    try {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((t) => t.stop())
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+      })
+      streamRef.current = stream
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream
+        await videoRef.current.play()
+      }
+      setWebcamActive(true)
+    } catch (err) {
+      setWebcamError(
+        err instanceof Error && err.name === 'NotAllowedError'
+          ? 'Quyền truy cập camera bị từ chối. Vui lòng cho phép quyền trên trình duyệt.'
+          : 'Không thể mở camera thiết bị. Bạn có thể chọn ảnh từ máy hoặc ảnh mẫu.'
+      )
+      setWebcamActive(false)
+    }
+  }
+
+  const stopWebcam = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((t) => t.stop())
+      streamRef.current = null
+    }
+    setWebcamActive(false)
+  }
+
+  const capturePhoto = () => {
+    if (!videoRef.current) return
+    const video = videoRef.current
+    const canvas = document.createElement('canvas')
+    canvas.width = video.videoWidth || 640
+    canvas.height = video.videoHeight || 480
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
+    canvas.toBlob(
+      (blob) => {
+        if (!blob) return
+        const file = new File([blob], `webcam_${Date.now()}.jpg`, { type: 'image/jpeg' })
+        setFaceImage(file)
+        if (previewUrl && previewUrl.startsWith('blob:')) {
+          URL.revokeObjectURL(previewUrl)
+        }
+        setPreviewUrl(URL.createObjectURL(blob))
+        stopWebcam()
+        void checkFace(file)
+      },
+      'image/jpeg',
+      0.92
+    )
+  }
+
+  const handleFileChange = (file: File | null) => {
+    if (!file) return
+    setFaceImage(file)
+    if (previewUrl && previewUrl.startsWith('blob:')) {
+      URL.revokeObjectURL(previewUrl)
+    }
+    setPreviewUrl(URL.createObjectURL(file))
+    void checkFace(file)
+  }
+
+  const handleSelectSample = async (tpl: SampleStudentTemplate) => {
+    if (!fullName) setFullName(tpl.full_name)
+    if (!className) setClassName(tpl.class_name)
+    setPreviewUrl(tpl.image_url)
+    try {
+      const resp = await fetch(tpl.image_url)
+      const blob = await resp.blob()
+      const file = new File([blob], tpl.image_url.split('/').pop() || 'sample.jpg', { type: blob.type })
+      setFaceImage(file)
+      void checkFace(file)
+    } catch {
+      setError('Không thể tải ảnh mẫu hệ thống')
+    }
+  }
+
+  const checkFace = async (file: File) => {
+    setComparing(true)
+    setCompareResult(null)
+    try {
+      const fd = new FormData()
+      fd.append('face_image', file)
+      const res = await api.compareFace(fd)
+      setCompareResult(res)
+    } catch {
+      // Keep UI clean if verification check fails
+    } finally {
+      setComparing(false)
+    }
+  }
+
+  const submit = async () => {
+    if (!fullName.trim() || !className.trim()) {
+      setError('Vui lòng nhập Họ tên học sinh và Lớp.')
+      return
+    }
+    if (!faceImage) {
+      setError('Vui lòng chụp ảnh khuôn mặt hoặc chọn ảnh mẫu từ hệ thống.')
+      return
+    }
+
+    const payload = new FormData()
+    payload.append('full_name', fullName.trim())
+    payload.append('class_name', className.trim())
+    payload.append('face_image', faceImage)
+
+    setBusy(true)
+    setError(null)
+    try {
+      stopWebcam()
+      await onSubmit(payload)
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Không thể lưu hồ sơ học sinh')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div
+      className="modal-backdrop"
+      role="presentation"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) {
+          stopWebcam()
+          onClose()
+        }
+      }}
+    >
+      <div className="modal student-enroll-modal" role="dialog" aria-modal="true">
+        <div className="modal-header">
+          <div>
+            <span className="school-eyebrow">Hệ thống danh bạ nhận diện học đường</span>
+            <h2>Đăng ký hồ sơ học sinh</h2>
+            <p>Chỉ cần nhập tên, lớp và chụp ảnh qua webcam hoặc chọn ảnh từ hệ thống.</p>
+          </div>
+          <button
+            className="icon-button"
+            onClick={() => {
+              stopWebcam()
+              onClose()
+            }}
+            aria-label="Đóng"
+          >
+            <X />
+          </button>
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            void submit()
+          }}
+        >
+          {/* Core Info: Only Full Name & Class */}
+          <div className="form-row">
+            <label>
+              Họ và tên học sinh *
+              <input
+                required
+                autoFocus
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="Ví dụ: Trần Quốc Bảo"
+              />
+            </label>
+            <label>
+              Lớp *
+              <input
+                required
+                value={className}
+                onChange={(e) => setClassName(e.target.value)}
+                placeholder="Ví dụ: 12C1"
+              />
+            </label>
+          </div>
+
+          {/* Photo Source Selector */}
+          <div className="enroll-tabs-wrap">
+            <div className="enroll-mode-tabs" role="tablist">
+              <button
+                type="button"
+                className={`enroll-tab ${mode === 'camera' ? 'active' : ''}`}
+                onClick={() => {
+                  setMode('camera')
+                  if (!previewUrl) void startWebcam()
+                }}
+              >
+                <CameraIcon size={16} />
+                Chụp trực tiếp qua Camera thiết bị
+              </button>
+              <button
+                type="button"
+                className={`enroll-tab ${mode === 'upload' ? 'active' : ''}`}
+                onClick={() => {
+                  setMode('upload')
+                  stopWebcam()
+                }}
+              >
+                <UploadCloud size={16} />
+                Chọn ảnh từ máy / Dữ liệu hệ thống
+              </button>
+            </div>
+
+            {/* Mode 1: Device Webcam Capture */}
+            {mode === 'camera' && (
+              <div className="webcam-capture-panel">
+                {!previewUrl ? (
+                  <div className="webcam-viewport-wrap">
+                    <video
+                      ref={videoRef}
+                      playsInline
+                      muted
+                      className={`webcam-video ${webcamActive ? 'active' : 'hidden'}`}
+                    />
+                    {!webcamActive && (
+                      <div className="webcam-placeholder">
+                        <Video size={40} />
+                        <strong>Camera thiết bị chưa bật</strong>
+                        <p>Bật camera để chụp ảnh khuôn mặt học sinh phục vụ đối chiếu</p>
+                        <button type="button" className="primary-button" onClick={() => void startWebcam()}>
+                          <Video size={15} />
+                          Bật camera thiết bị
+                        </button>
+                      </div>
+                    )}
+                    {webcamActive && (
+                      <div className="webcam-overlay-guide">
+                        <div className="face-guide-oval" />
+                        <span className="face-guide-text">Căn chỉnh khuôn mặt vào khung hình</span>
+                      </div>
+                    )}
+                    {webcamActive && (
+                      <div className="webcam-controls-bar">
+                        <button type="button" className="primary-button capture-btn" onClick={capturePhoto}>
+                          <CameraIcon size={16} />
+                          Chụp ảnh ngay
+                        </button>
+                        <button type="button" className="secondary-button" onClick={stopWebcam}>
+                          Tắt camera
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="captured-preview-wrap">
+                    <img src={previewUrl} alt="Ảnh chụp học sinh" className="captured-img" />
+                    <div className="captured-actions">
+                      <button
+                        type="button"
+                        className="secondary-button"
+                        onClick={() => {
+                          setPreviewUrl(null)
+                          setFaceImage(null)
+                          setCompareResult(null)
+                          void startWebcam()
+                        }}
+                      >
+                        <RefreshCw size={14} />
+                        Chụp lại ảnh khác
+                      </button>
+                      {faceImage && (
+                        <button
+                          type="button"
+                          className="secondary-button"
+                          disabled={comparing}
+                          onClick={() => void checkFace(faceImage)}
+                        >
+                          {comparing ? <RefreshCw className="spin" size={14} /> : <Sparkles size={14} />}
+                          Kiểm tra so sánh lại
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
+                {webcamError && <div className="form-error">{webcamError}</div>}
+              </div>
+            )}
+
+            {/* Mode 2: Upload / Sample system photos */}
+            {mode === 'upload' && (
+              <div className="upload-select-panel">
+                <div className="upload-dropzone">
+                  <input
+                    type="file"
+                    id="student-file-input"
+                    accept="image/jpeg,image/png,image/webp"
+                    className="file-hidden-input"
+                    onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
+                  />
+                  <label htmlFor="student-file-input" className="dropzone-label">
+                    {previewUrl ? (
+                      <img src={previewUrl} alt="Ảnh đã chọn" className="dropzone-preview-img" />
+                    ) : (
+                      <>
+                        <UploadCloud size={32} />
+                        <strong>Bấm để tải ảnh lên từ máy tính</strong>
+                        <span>Định dạng JPG, PNG hoặc WebP</span>
+                      </>
+                    )}
+                  </label>
+                </div>
+
+                {/* Sample students from system data */}
+                {sampleStudents.length > 0 && (
+                  <div className="sample-students-shelf">
+                    <div className="sample-shelf-header">
+                      <Sparkles size={14} />
+                      <strong>Hoặc chọn nhanh ảnh mẫu có sẵn trong hệ thống:</strong>
+                    </div>
+                    <div className="sample-cards-row">
+                      {sampleStudents.map((tpl) => (
+                        <button
+                          key={tpl.id}
+                          type="button"
+                          className={`sample-student-chip ${previewUrl === tpl.image_url ? 'selected' : ''}`}
+                          onClick={() => void handleSelectSample(tpl)}
+                        >
+                          <img src={tpl.image_url} alt={tpl.full_name} />
+                          <div>
+                            <strong>{tpl.full_name}</strong>
+                            <small>Lớp {tpl.class_name}</small>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Real-time Face Comparison Status Card */}
+          {comparing && (
+            <div className="face-compare-banner loading">
+              <RefreshCw className="spin" size={15} />
+              <span>Đang phân tích và đối soát khuôn mặt với cơ sở dữ liệu…</span>
+            </div>
+          )}
+
+          {compareResult && !comparing && (
+            <div className={`face-compare-banner ${compareResult.matched ? 'matched' : compareResult.face_detected ? 'detected' : 'error'}`}>
+              {compareResult.matched ? (
+                <>
+                  <AlertTriangle className="compare-icon warn" size={20} />
+                  <div>
+                    <strong>Cảnh báo trùng khớp: {compareResult.message}</strong>
+                    <span>Học sinh này đã tồn tại trong hệ thống. Bạn có thể kiểm tra lại thông tin.</span>
+                  </div>
+                </>
+              ) : compareResult.face_detected ? (
+                <>
+                  <CheckCircle2 className="compare-icon success" size={20} />
+                  <div>
+                    <strong>Khuôn mặt hợp lệ</strong>
+                    <span>{compareResult.message}</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <XCircle className="compare-icon danger" size={20} />
+                  <div>
+                    <strong>Chưa nhận diện được khuôn mặt</strong>
+                    <span>{compareResult.message}</span>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+
+          {error && <div className="form-error">{error}</div>}
+
+          <div className="modal-actions">
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => {
+                stopWebcam()
+                onClose()
+              }}
+            >
+              Hủy
+            </button>
+            <button type="submit" className="primary-button" disabled={busy || !faceImage}>
+              {busy ? <RefreshCw className="spin" size={14} /> : <UserRoundPlus size={14} />}
+              Lưu hồ sơ học sinh
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
+
+function FaceCompareModal({
+  students,
+  onClose,
+}: {
+  students: Student[]
+  onClose: () => void
+}) {
+  const [faceImage, setFaceImage] = useState<File | null>(null)
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [webcamActive, setWebcamActive] = useState(false)
+  const [sampleStudents, setSampleStudents] = useState<SampleStudentTemplate[]>([])
+  const [compareResult, setCompareResult] = useState<FaceCompareResult | null>(null)
+  const [comparing, setComparing] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const videoRef = useRef<HTMLVideoElement | null>(null)
+  const streamRef = useRef<MediaStream | null>(null)
+
+  useEffect(() => {
+    void api.sampleStudents().then(setSampleStudents).catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((t) => t.stop())
+        streamRef.current = null
+      }
+    }
+  }, [])
+
+  const startWebcam = async () => {
+    setError(null)
+    try {
+      if (streamRef.current) streamRef.current.getTracks().forEach((t) => t.stop())
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+      })
+      streamRef.current = stream
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream
+        await videoRef.current.play()
+      }
+      setWebcamActive(true)
+    } catch {
+      setError('Không thể mở camera thiết bị')
+      setWebcamActive(false)
+    }
+  }
+
+  const stopWebcam = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((t) => t.stop())
+      streamRef.current = null
+    }
+    setWebcamActive(false)
+  }
+
+  const capturePhoto = () => {
+    if (!videoRef.current) return
+    const video = videoRef.current
+    const canvas = document.createElement('canvas')
+    canvas.width = video.videoWidth || 640
+    canvas.height = video.videoHeight || 480
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
+    canvas.toBlob(
+      (blob) => {
+        if (!blob) return
+        const file = new File([blob], `compare_${Date.now()}.jpg`, { type: 'image/jpeg' })
+        setFaceImage(file)
+        setPreviewUrl(URL.createObjectURL(blob))
+        stopWebcam()
+        void runCompare(file)
+      },
+      'image/jpeg',
+      0.92
+    )
+  }
+
+  const handleSelectSample = async (tpl: SampleStudentTemplate) => {
+    setPreviewUrl(tpl.image_url)
+    try {
+      const resp = await fetch(tpl.image_url)
+      const blob = await resp.blob()
+      const file = new File([blob], tpl.image_url.split('/').pop() || 'sample.jpg', { type: blob.type })
+      setFaceImage(file)
+      void runCompare(file)
+    } catch {
+      setError('Không thể tải ảnh mẫu')
+    }
+  }
+
+  const runCompare = async (file: File) => {
+    setComparing(true)
+    setCompareResult(null)
+    setError(null)
+    try {
+      const fd = new FormData()
+      fd.append('face_image', file)
+      const res = await api.compareFace(fd)
+      setCompareResult(res)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Lỗi khi so sánh nhận diện')
+    } finally {
+      setComparing(false)
+    }
+  }
+
+  return (
+    <div
+      className="modal-backdrop"
+      role="presentation"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) {
+          stopWebcam()
+          onClose()
+        }
+      }}
+    >
+      <div className="modal face-compare-modal" role="dialog" aria-modal="true">
+        <div className="modal-header">
+          <div>
+            <span className="school-eyebrow">Công cụ kiểm thử đối chiếu</span>
+            <h2>Kiểm tra nhận diện & So sánh khuôn mặt</h2>
+            <p>Chụp ảnh hoặc chọn ảnh mẫu để so khớp tự động với {students.length} học sinh trong danh bạ.</p>
+          </div>
+          <button
+            className="icon-button"
+            onClick={() => {
+              stopWebcam()
+              onClose()
+            }}
+            aria-label="Đóng"
+          >
+            <X />
+          </button>
+        </div>
+
+        <div className="face-compare-modal-body">
+          <div className="compare-input-side">
+            {!previewUrl ? (
+              <div className="webcam-viewport-wrap">
+                <video
+                  ref={videoRef}
+                  playsInline
+                  muted
+                  className={`webcam-video ${webcamActive ? 'active' : 'hidden'}`}
+                />
+                {!webcamActive && (
+                  <div className="webcam-placeholder">
+                    <ScanFace size={40} />
+                    <strong>Chụp qua webcam hoặc chọn ảnh kiểm thử</strong>
+                    <button type="button" className="primary-button" onClick={() => void startWebcam()}>
+                      <Video size={15} />
+                      Bật webcam
+                    </button>
+                    <label className="secondary-button" style={{ cursor: 'pointer' }}>
+                      <UploadCloud size={15} />
+                      Tải ảnh từ máy
+                      <input
+                        type="file"
+                        hidden
+                        accept="image/jpeg,image/png,image/webp"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0]
+                          if (file) {
+                            setFaceImage(file)
+                            setPreviewUrl(URL.createObjectURL(file))
+                            void runCompare(file)
+                          }
+                        }}
+                      />
+                    </label>
+                  </div>
+                )}
+                {webcamActive && (
+                  <div className="webcam-controls-bar">
+                    <button type="button" className="primary-button capture-btn" onClick={capturePhoto}>
+                      <CameraIcon size={16} />
+                      Chụp và so sánh
+                    </button>
+                    <button type="button" className="secondary-button" onClick={stopWebcam}>
+                      Tắt
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="captured-preview-wrap">
+                <img src={previewUrl} alt="Ảnh kiểm thử" className="captured-img" />
+                <div className="captured-actions">
+                  <button
+                    type="button"
+                    className="secondary-button"
+                    onClick={() => {
+                      setPreviewUrl(null)
+                      setFaceImage(null)
+                      setCompareResult(null)
+                    }}
+                  >
+                    <RefreshCw size={14} />
+                    Thử ảnh khác
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Quick sample row */}
+            {sampleStudents.length > 0 && (
+              <div className="sample-quick-pick">
+                <small>Hoặc chọn ảnh mẫu nhanh:</small>
+                <div className="sample-cards-row mini">
+                  {sampleStudents.map((tpl) => (
+                    <button
+                      key={tpl.id}
+                      type="button"
+                      className="sample-mini-btn"
+                      onClick={() => void handleSelectSample(tpl)}
+                    >
+                      <img src={tpl.image_url} alt={tpl.full_name} />
+                      <span>{tpl.full_name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="compare-result-side">
+            <h3>Kết quả đối soát danh tính</h3>
+
+            {comparing && (
+              <div className="compare-loading-state">
+                <RefreshCw className="spin" size={32} />
+                <p>Đang trích xuất đặc trưng và so khớp vector khuôn mặt…</p>
+              </div>
+            )}
+
+            {!comparing && !compareResult && (
+              <div className="compare-empty-hint">
+                <ScanFace size={36} />
+                <p>Chưa có ảnh nào được tải lên để đối chiếu.</p>
+              </div>
+            )}
+
+            {!comparing && compareResult && (
+              <div className="compare-result-content">
+                <div className={`compare-summary-card ${compareResult.matched ? 'matched' : 'unmatched'}`}>
+                  {compareResult.matched ? (
+                    <div className="matched-head">
+                      <CheckCircle2 size={24} className="icon-success" />
+                      <div>
+                        <strong>Nhận diện thành công!</strong>
+                        <span>Độ tương đồng: {Math.round(compareResult.confidence * 100)}%</span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="unmatched-head">
+                      <AlertTriangle size={24} className="icon-warn" />
+                      <div>
+                        <strong>Không tìm thấy hồ sơ trùng khớp</strong>
+                        <span>Độ tin cậy tối đa: {Math.round(compareResult.confidence * 100)}%</span>
+                      </div>
+                    </div>
+                  )}
+                  <p className="compare-msg">{compareResult.message}</p>
+                </div>
+
+                {compareResult.best_match && (
+                  <div className="best-match-card">
+                    <h4>Học sinh có độ tương đồng cao nhất:</h4>
+                    <div className="best-match-info">
+                      <ScanFace size={24} />
+                      <div>
+                        <strong>{compareResult.best_match.student_name}</strong>
+                        <span>Lớp {compareResult.best_match.class_name} · Mã HS: {compareResult.best_match.student_code}</span>
+                      </div>
+                      <span className="match-pill">{Math.round(compareResult.best_match.confidence * 100)}%</span>
+                    </div>
+                  </div>
+                )}
+
+                {compareResult.candidates.length > 1 && (
+                  <div className="candidates-list-wrap">
+                    <h4>Các kết quả tham chiếu khác:</h4>
+                    <ul className="candidates-list">
+                      {compareResult.candidates.slice(1, 4).map((cand) => (
+                        <li key={cand.student_id}>
+                          <span>{cand.student_name} ({cand.class_name})</span>
+                          <span className="cand-conf">{Math.round(cand.confidence * 100)}%</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {error && <div className="form-error">{error}</div>}
+          </div>
+        </div>
+
+        <div className="modal-actions">
+          <button
+            type="button"
+            className="secondary-button"
+            onClick={() => {
+              stopWebcam()
+              onClose()
+            }}
+          >
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function MonitorModal({
+  camera,
+  events,
+  onClose,
+  onCapture,
+  onToggle,
+}: {
+  camera: Camera
+  events: DetectionEvent[]
+  onClose: () => void
+  onCapture: (camera: Camera) => Promise<void>
+  onToggle: (camera: Camera) => Promise<void>
+}) {
+  const [capturing, setCapturing] = useState(false)
+  const [toggling, setToggling] = useState(false)
+  const online = camera.status === 'online'
+  const running = camera.status === 'online' || camera.status === 'starting'
+
+  return (
+    <div
+      className="modal-backdrop"
+      role="presentation"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}
+    >
+      <div className="modal monitor-modal" role="dialog" aria-modal="true">
+        <div className="modal-header">
+          <div>
+            <div className="monitor-badges">
+              <span className={`status-chip status-chip--inline ${camera.status}`}>
+                <span />
+                {online ? 'Đang truyền trực tiếp' : 'Tạm dừng'}
+              </span>
+              {online && <span className="monitor-fps">{camera.fps.toFixed(1)} FPS</span>}
+            </div>
+            <h2>{camera.name}</h2>
+            <p>{camera.zone}</p>
+          </div>
+          <button className="icon-button" onClick={onClose} aria-label="Đóng">
+            <X />
+          </button>
+        </div>
+
+        <div className="monitor-body">
+          <div className="monitor-stage">
+            <div className="video-frame monitor-video">
+              {online ? (
+                <img src={`/api/cameras/${camera.id}/stream`} alt={`Luồng trực tiếp ${camera.name}`} />
+              ) : (
+                <div className="video-placeholder">
+                  <Video size={40} />
+                  <strong>Camera đang tạm dừng</strong>
+                  <span>Bấm nút khởi động bên dưới để bắt đầu giám sát luồng này.</span>
+                </div>
+              )}
+            </div>
+
+            <div className="monitor-controls">
+              <div className="monitor-specs">
+                <span>
+                  Độ nhạy: <strong>{percent(camera.min_score)}</strong>
+                </span>
+                <span>
+                  Quét: <strong>1/{camera.process_every_n} frame</strong>
+                </span>
+              </div>
+
+              <div className="monitor-buttons">
+                <button
+                  type="button"
+                  className={running ? 'secondary-button' : 'primary-button'}
+                  disabled={toggling}
+                  onClick={async () => {
+                    setToggling(true)
+                    try {
+                      await onToggle(camera)
+                    } finally {
+                      setToggling(false)
+                    }
+                  }}
+                >
+                  {toggling ? <RefreshCw className="spin" size={14} /> : running ? <Square size={14} /> : <Play size={14} />}
+                  {running ? 'Dừng camera' : 'Khởi động camera'}
+                </button>
+
+                <button
+                  type="button"
+                  className="primary-button"
+                  disabled={!online || capturing}
+                  onClick={async () => {
+                    setCapturing(true)
+                    try {
+                      await onCapture(camera)
+                    } finally {
+                      setCapturing(false)
+                    }
+                  }}
+                >
+                  {capturing ? <RefreshCw className="spin" size={14} /> : <ImagePlus size={14} />}
+                  Chụp bằng chứng
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside className="monitor-sidebar" aria-label="Bằng chứng từ camera này">
+            <div className="monitor-sidebar-head">
+              <h3>Bằng chứng từ camera này ({events.length})</h3>
+              <span>Tự động lưu khi xác nhận vi phạm</span>
+            </div>
+
+            <div className="monitor-event-list">
+              {events.slice(0, 8).map((event) => (
+                <article className="monitor-event-card" key={event.id}>
+                  {event.snapshot_url ? (
+                    <img src={event.snapshot_url} loading="lazy" alt="Bằng chứng" />
+                  ) : (
+                    <div className="snapshot-placeholder">
+                      <CameraIcon size={16} />
+                    </div>
+                  )}
+                  <div>
+                    <div className="monitor-event-top">
+                      <strong>{percent(event.score)}</strong>
+                      <span>{formatClock(event.occurred_at)}</span>
+                    </div>
+                    <p>{eventViolationTitle(event)}</p>
+                  </div>
+                </article>
+              ))}
+
+              {!events.length && (
+                <div className="monitor-empty">
+                  <ShieldCheck size={26} />
+                  <strong>Chưa có vụ việc nào</strong>
+                  <span>Hệ thống sẽ lưu hình ảnh tại đây khi ghi nhận vi phạm.</span>
+                </div>
+              )}
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function EventNotifications({
+  events,
+  onDismiss,
+  onView,
+}: {
+  events: DetectionEvent[]
+  onDismiss: (id: string) => void
+  onView: () => void
+}) {
+  if (!events.length) return null
+  return (
+    <aside className="toast-stack" aria-live="polite" aria-label="Cảnh báo vi phạm mới">
+      {events.map((event) => (
+        <article className={`toast-card toast-card--${event.severity}`} key={event.id}>
+          <div className="toast-icon">
+            <AlertTriangle aria-hidden="true" />
+          </div>
+          <div className="toast-body">
+            <div className="toast-head">
+              <strong>
+                {event.repeat_count > 1 ? `[Tái diễn x${event.repeat_count}] ` : ''}
+                {eventViolationTitle(event)}
+              </strong>
+              <span className="toast-score">{percent(event.score)}</span>
+            </div>
+            {event.repeat_count > 1 && (
+              <div className="toast-repeat-info">
+                <Repeat size={11} />
+                <span>Hành vi tái diễn {event.repeat_count} lần</span>
+              </div>
+            )}
+            <p>
+              {event.camera_name.split('·')[0].trim()} · {event.zone}
+            </p>
+            <div className="toast-actions">
+              <button type="button" className="text-button" onClick={onView}>
+                Xem chi tiết vi phạm
+                <ChevronRight size={15} />
+              </button>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="icon-button toast-close"
+            onClick={() => onDismiss(event.id)}
+            aria-label="Đóng"
+          >
+            <X size={15} />
+          </button>
+        </article>
+      ))}
+    </aside>
+  )
+}
+
+export default App

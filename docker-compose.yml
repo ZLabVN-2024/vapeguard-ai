@@ -1,0 +1,55 @@
+services:
+  vapeguard:
+    build:
+      context: .
+      args:
+        TORCH_INDEX_URL: https://download.pytorch.org/whl/cpu
+    image: vapeguard-ai:cpu
+    restart: unless-stopped
+    ports:
+      - "${VAPEGUARD_PORT:-8000}:8000"
+    devices:
+      - "${VAPEGUARD_CAMERA_DEVICE:-/dev/video0}:${VAPEGUARD_CAMERA_DEVICE:-/dev/video0}"
+    environment:
+      REQUIRE_CUDA: "false"
+      DEVICE: cpu
+      INFERENCE_IMGSZ: "416"
+      INFERENCE_HALF: "false"
+      STREAM_MAX_SIZE: "960"
+      JPEG_QUALITY: "78"
+      CPU_THREADS: "${CPU_THREADS:-4}"
+      FACE_RECOGNITION_ENABLED: "${FACE_RECOGNITION_ENABLED:-false}"
+      FACE_MATCH_THRESHOLD: "${FACE_MATCH_THRESHOLD:-0.86}"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./config:/app/config
+      - ./backend:/app/backend
+      - ./frontend/dist:/app/frontend/dist
+
+  vapeguard-gpu:
+    profiles: ["gpu"]
+    build:
+      context: .
+      args:
+        TORCH_INDEX_URL: https://download.pytorch.org/whl/cu128
+    image: vapeguard-ai:gpu
+    restart: unless-stopped
+    ports:
+      - "${VAPEGUARD_PORT:-8000}:8000"
+    devices:
+      - "${VAPEGUARD_CAMERA_DEVICE:-/dev/video0}:${VAPEGUARD_CAMERA_DEVICE:-/dev/video0}"
+    environment:
+      REQUIRE_CUDA: "true"
+      DEVICE: "0"
+      INFERENCE_IMGSZ: "640"
+      INFERENCE_HALF: "true"
+      STREAM_MAX_SIZE: "1280"
+      JPEG_QUALITY: "80"
+      FACE_RECOGNITION_ENABLED: "${FACE_RECOGNITION_ENABLED:-false}"
+      FACE_MATCH_THRESHOLD: "${FACE_MATCH_THRESHOLD:-0.86}"
+    gpus: all
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./config:/app/config

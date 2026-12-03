@@ -1,0 +1,18 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+ultralytics==8.4.184
+clip @ git+https://github.com/ultralytics/CLIP.git
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+python-multipart>=0.0.20
+pydantic-settings>=2.7.0
+PyYAML>=6.0.2
+opencv-python-headless>=4.10.0,<5
+numpy>=1.26.4,<3
+Pillow>=10.4.0
+httpx>=0.28.0
+roboflow>=1.1.50
+pytest>=8.3.0
+pytest-asyncio>=0.25.0
+

@@ -1,0 +1,24 @@
+# Cấu hình mẫu phục vụ demo. File này không được backend tự động nạp.
+# Muốn dùng, sao chép camera cần thiết sang cameras.yaml hoặc thêm từ dashboard.
+cameras:
+- name: DEMO · Cầu thang bộ nhà C
+  zone: Giảng đường C · Cầu thang thoát hiểm
+  source: data/demo/positive/student_cigarette_stairs_wide_7231659.mp4
+  enabled: true
+  process_every_n: 2
+  min_score: 0.65
+  id: demo-cigarette-stairs-wide
+- name: DEMO · Khuôn viên sân trường
+  zone: Sân trường trung tâm · Khu bồn cây
+  source: data/demo/positive/student_vape_park_wide_2340470.mp4
+  enabled: true
+  process_every_n: 2
+  min_score: 0.65
+  id: demo-vape-park-wide
+- name: DEMO · Hành lang tòa nhà A
+  zone: Tòa nhà A · Hành lang tầng 2 khu tự học
+  source: data/demo/positive/student_vape_backpack_wide_2340431.mp4
+  enabled: true
+  process_every_n: 2
+  min_score: 0.65
+  id: demo-vape-backpack-wide

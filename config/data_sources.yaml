@@ -1,0 +1,41 @@
+sources:
+  - name: cigarette-vape-detection-v14
+    provider: roboflow
+    workspace: takoyati
+    project: cigarette-vape-detection
+    version: 14
+    format: yolov11
+    license: CC BY 4.0
+    url: https://universe.roboflow.com/takoyati/cigarette-vape-detection/dataset/14
+    enabled: true
+  - name: smoking-person-v3
+    provider: roboflow
+    workspace: visionwork
+    project: smoking_person
+    version: 3
+    format: yolov11
+    license: CC BY 4.0
+    url: https://universe.roboflow.com/visionwork/smoking_person/dataset/3
+    enabled: true
+
+label_map:
+  vape: vape
+  vaping: vape
+  pod: vape
+  vape-pod: vape
+  vape pod: vape
+  electronic cigarette: vape
+  e-cigarette: vape
+  cigarette: cigarette
+  cigarettes: cigarette
+  cigar: cigarette
+  tobacco: cigarette
+  smoke: smoke
+  vapor: smoke
+  vapour: smoke
+
+target_names:
+  0: vape
+  1: smoke
+  2: cigarette
+

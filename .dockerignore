@@ -1,0 +1,12 @@
+.git
+.venv
+frontend/node_modules
+frontend/dist
+data/raw
+data/processed
+data/demo
+runs
+*.docx
+__pycache__
+*.pyc
+.env
