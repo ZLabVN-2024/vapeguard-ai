@@ -1,0 +1,22 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e11]:
+      - generic [ref=e12]:
+        - strong [ref=e13]: VapeGuard
+        - generic [ref=e14]: VMS 2.0
+      - generic [ref=e15]: Hệ thống giám sát an ninh học đường
+    - navigation [ref=e16]:
+      - button "Màn hình giám sát" [ref=e17] [cursor=pointer]
+      - button "Nhật ký vi phạm" [ref=e22] [cursor=pointer]
+      - button "Hồ sơ học sinh" [ref=e26] [cursor=pointer]
+    - generic [ref=e32]:
+      - generic [ref=e33]:
+        - strong [ref=e41]: 0/0
+        - generic [ref=e42]: kênh online
+      - generic [ref=e43]:
+        - strong [ref=e46]: "0"
+        - generic [ref=e47]: sự cố hôm nay
+      - generic [ref=e48]: 07:23:00
+      - button "Làm mới dữ liệu và ảnh chụp" [ref=e53] [cursor=pointer]
+  - main [ref=e59]:
+    - generic [ref=e60]: Đang kết nối trung tâm giám sát an ninh…

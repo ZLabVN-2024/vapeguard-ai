@@ -1,0 +1,77 @@
+{
+  "source": "/home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong truong hoc/data/demo/vietnamese_students/pexels_vietnamese_students_classroom_37777213.mp4",
+  "output": "/home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong truong hoc/data/demo/results/vietnamese_classroom_control_annotated.mp4",
+  "fps": 29.590443686006825,
+  "frames": 289,
+  "duration_seconds": 9.77,
+  "threshold": 0.6,
+  "model": "/home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong truong hoc/models/vape_best.pt",
+  "max_score": 0.4811,
+  "max_device": 0.0,
+  "max_hand_mouth": 0.9591,
+  "max_smoke": 0.0,
+  "confirmed_event_count": 0,
+  "confirmed_events": [],
+  "timeline": [
+    {
+      "time_seconds": 0.0,
+      "frame": 0,
+      "track_id": 6,
+      "state": "approaching_mouth",
+      "score": 0.193,
+      "device": 0.0,
+      "hand_mouth": 0.6434,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 0.03,
+      "frame": 1,
+      "track_id": 6,
+      "state": "held_at_mouth",
+      "score": 0.2038,
+      "device": 0.0,
+      "hand_mouth": 0.6703,
+      "smoke": 0.0,
+      "temporal": 0.0135,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 3.24,
+      "frame": 96,
+      "track_id": 10,
+      "state": "held_at_mouth",
+      "score": 0.4758,
+      "device": 0.0,
+      "hand_mouth": 0.9192,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 4.93,
+      "frame": 146,
+      "track_id": 10,
+      "state": "lowering_hand",
+      "score": 0.4777,
+      "device": 0.0,
+      "hand_mouth": 0.9255,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 6.08,
+      "frame": 180,
+      "track_id": 5,
+      "state": "held_at_mouth",
+      "score": 0.4463,
+      "device": 0.0,
+      "hand_mouth": 0.821,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false
+    }
+  ]
+}

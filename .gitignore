@@ -1,4 +1,8 @@
+# Installed dependencies and caches
 .env
+.env.*
+!.env.example
+secrets.h
 .venv/
 __pycache__/
 *.py[cod]
@@ -9,45 +13,9 @@ frontend/dist/
 *.tsbuildinfo
 frontend/vite.config.js
 frontend/vite.config.d.ts
-data/raw/
-data/processed/
-data/snapshots/
-data/*.db
-models/*.pt
-/*.pt
-runs/
-*.onnx
-*.engine
 
-
-# Local credentials and camera configuration
-.env.*
-!.env.example
-**/secrets.h
-/config/cameras.yaml
+# Agent state and incomplete downloads
 /.agents/
 /.codex/
 /.aws/
-
-# Student data, datasets, local media and generated artifacts
-/data/*
-!/data/demo/
-/data/demo/*
-!/data/demo/positive/
-!/data/demo/vietnamese_students/
-/data/demo/positive/*
-!/data/demo/positive/README.md
-/data/demo/vietnamese_students/*
-!/data/demo/vietnamese_students/README.md
-/models/
-/output/
-.playwright-cli/
-*.log
 *.part
-*.mp4
-*.avi
-*.mov
-*.mkv
-*.webm
-*.docx
-*.pdf

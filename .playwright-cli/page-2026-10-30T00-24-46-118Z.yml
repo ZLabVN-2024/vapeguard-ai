@@ -1,0 +1,14 @@
+- generic [ref=f4e3]:
+  - banner [ref=f4e4]:
+    - navigation [ref=f4e11]:
+      - button [ref=f4e12] [cursor=pointer]
+      - button [ref=f4e16] [cursor=pointer]
+      - button [ref=f4e19] [cursor=pointer]
+    - generic [ref=f4e24]:
+      - strong [ref=f4e33]: 0/0
+      - generic [ref=f4e34]:
+        - strong [ref=f4e37]: "0"
+        - generic [ref=f4e38]: sự cố hôm nay
+      - button "Làm mới dữ liệu và ảnh chụp" [ref=f4e39] [cursor=pointer]
+  - main [ref=f4e45]:
+    - generic [ref=f4e46]: Đang kết nối trung tâm giám sát an ninh…

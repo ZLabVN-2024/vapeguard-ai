@@ -1,0 +1,2611 @@
+{
+  "source": "/home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong truong hoc/video test.mp4",
+  "output": "/tmp/claude-1000/-home-huyvt11-Documents-Z-Workspace-Thiet-bi-phat-hien-hut-thuoc-la-vape-trong-truong-hoc/2b5ea0a3-d8ea-4f8a-83f3-a8a1b59e2b5d/scratchpad/final_mp4v.mp4",
+  "fps": 14.999918256576258,
+  "frames": 1835,
+  "duration_seconds": 122.33,
+  "threshold": 0.6,
+  "every": 2,
+  "model": "/home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong truong hoc/models/vape_best.pt",
+  "max_score": 0.8427,
+  "max_device": 0.8856,
+  "max_hand_mouth": 0.9584,
+  "max_smoke": 0.0,
+  "confirmed_event_count": 6,
+  "confirmed_events": [
+    {
+      "time_seconds": 4.4,
+      "frame": 66,
+      "track_id": 2,
+      "state": "cooldown",
+      "score": 0.7289,
+      "device": 0.6397,
+      "hand_mouth": 0.9353,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": true,
+      "person_bbox": [
+        411,
+        242,
+        485,
+        442
+      ]
+    },
+    {
+      "time_seconds": 15.47,
+      "frame": 232,
+      "track_id": 8,
+      "state": "cooldown",
+      "score": 0.7467,
+      "device": 0.7705,
+      "hand_mouth": 0.7744,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": true,
+      "person_bbox": [
+        497,
+        298,
+        562,
+        477
+      ]
+    },
+    {
+      "time_seconds": 31.6,
+      "frame": 474,
+      "track_id": 8,
+      "state": "cooldown",
+      "score": 0.7529,
+      "device": 0.8723,
+      "hand_mouth": 0.9367,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": true,
+      "person_bbox": [
+        463,
+        291,
+        538,
+        479
+      ]
+    },
+    {
+      "time_seconds": 49.47,
+      "frame": 742,
+      "track_id": 8,
+      "state": "cooldown",
+      "score": 0.8263,
+      "device": 0.8342,
+      "hand_mouth": 0.9494,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": true,
+      "person_bbox": [
+        472,
+        292,
+        554,
+        479
+      ]
+    },
+    {
+      "time_seconds": 63.6,
+      "frame": 954,
+      "track_id": 15,
+      "state": "cooldown",
+      "score": 0.7146,
+      "device": 0.6083,
+      "hand_mouth": 0.9379,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": true,
+      "person_bbox": [
+        475,
+        300,
+        551,
+        477
+      ]
+    },
+    {
+      "time_seconds": 74.67,
+      "frame": 1120,
+      "track_id": 16,
+      "state": "cooldown",
+      "score": 0.7078,
+      "device": 0.6683,
+      "hand_mouth": 0.9251,
+      "smoke": 0.0,
+      "temporal": 0.8,
+      "confirmed": true,
+      "person_bbox": [
+        475,
+        309,
+        550,
+        474
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "time_seconds": 0.0,
+      "frame": 0,
+      "track_id": 1,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        304,
+        302,
+        370,
+        474
+      ]
+    },
+    {
+      "time_seconds": 0.0,
+      "frame": 0,
+      "track_id": 2,
+      "state": "idle",
+      "score": 0.0641,
+      "device": 0.0,
+      "hand_mouth": 0.5085,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        391,
+        182,
+        447,
+        337
+      ]
+    },
+    {
+      "time_seconds": 0.0,
+      "frame": 0,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.0596,
+      "device": 0.0,
+      "hand_mouth": 0.4731,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        495,
+        272,
+        554,
+        458
+      ]
+    },
+    {
+      "time_seconds": 0.13,
+      "frame": 2,
+      "track_id": 2,
+      "state": "approaching_mouth",
+      "score": 0.0748,
+      "device": 0.0,
+      "hand_mouth": 0.5706,
+      "smoke": 0.0,
+      "temporal": 0.04,
+      "confirmed": false,
+      "person_bbox": [
+        392,
+        185,
+        449,
+        343
+      ]
+    },
+    {
+      "time_seconds": 0.53,
+      "frame": 8,
+      "track_id": 4,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        297,
+        317,
+        383,
+        476
+      ]
+    },
+    {
+      "time_seconds": 1.33,
+      "frame": 20,
+      "track_id": 2,
+      "state": "idle",
+      "score": 0.1316,
+      "device": 0.0,
+      "hand_mouth": 0.8161,
+      "smoke": 0.0,
+      "temporal": 0.4,
+      "confirmed": false,
+      "person_bbox": [
+        397,
+        216,
+        466,
+        409
+      ]
+    },
+    {
+      "time_seconds": 1.6,
+      "frame": 24,
+      "track_id": 5,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        288,
+        322,
+        370,
+        475
+      ]
+    },
+    {
+      "time_seconds": 1.6,
+      "frame": 24,
+      "track_id": 2,
+      "state": "approaching_mouth",
+      "score": 0.1415,
+      "device": 0.0,
+      "hand_mouth": 0.8656,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        403,
+        223,
+        479,
+        408
+      ]
+    },
+    {
+      "time_seconds": 1.73,
+      "frame": 26,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.118,
+      "device": 0.0,
+      "hand_mouth": 0.6793,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        481,
+        281,
+        546,
+        471
+      ]
+    },
+    {
+      "time_seconds": 2.0,
+      "frame": 30,
+      "track_id": 2,
+      "state": "held_at_mouth",
+      "score": 0.4,
+      "device": 0.1573,
+      "hand_mouth": 0.9238,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false,
+      "person_bbox": [
+        408,
+        231,
+        475,
+        435
+      ]
+    },
+    {
+      "time_seconds": 2.93,
+      "frame": 44,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.1212,
+      "device": 0.0,
+      "hand_mouth": 0.7045,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        472,
+        279,
+        545,
+        469
+      ]
+    },
+    {
+      "time_seconds": 4.4,
+      "frame": 66,
+      "track_id": 2,
+      "state": "cooldown",
+      "score": 0.7289,
+      "device": 0.6397,
+      "hand_mouth": 0.9353,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": true,
+      "person_bbox": [
+        411,
+        242,
+        485,
+        442
+      ]
+    },
+    {
+      "time_seconds": 4.53,
+      "frame": 68,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.1208,
+      "device": 0.0,
+      "hand_mouth": 0.702,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        482,
+        281,
+        546,
+        471
+      ]
+    },
+    {
+      "time_seconds": 5.73,
+      "frame": 86,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.1126,
+      "device": 0.0,
+      "hand_mouth": 0.6361,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        481,
+        283,
+        547,
+        465
+      ]
+    },
+    {
+      "time_seconds": 6.4,
+      "frame": 96,
+      "track_id": 6,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        284,
+        323,
+        381,
+        477
+      ]
+    },
+    {
+      "time_seconds": 6.93,
+      "frame": 104,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.1135,
+      "device": 0.0,
+      "hand_mouth": 0.6437,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        478,
+        286,
+        543,
+        469
+      ]
+    },
+    {
+      "time_seconds": 7.73,
+      "frame": 116,
+      "track_id": 3,
+      "state": "held_at_mouth",
+      "score": 0.4,
+      "device": 0.1297,
+      "hand_mouth": 0.7233,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false,
+      "person_bbox": [
+        487,
+        304,
+        556,
+        471
+      ]
+    },
+    {
+      "time_seconds": 10.27,
+      "frame": 154,
+      "track_id": 7,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        316,
+        376,
+        382,
+        479
+      ]
+    },
+    {
+      "time_seconds": 10.27,
+      "frame": 154,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.2242,
+      "device": 0.0,
+      "hand_mouth": 0.775,
+      "smoke": 0.0,
+      "temporal": 0.12,
+      "confirmed": false,
+      "person_bbox": [
+        487,
+        286,
+        552,
+        465
+      ]
+    },
+    {
+      "time_seconds": 12.13,
+      "frame": 182,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.1117,
+      "device": 0.0,
+      "hand_mouth": 0.6298,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        483,
+        287,
+        550,
+        474
+      ]
+    },
+    {
+      "time_seconds": 13.2,
+      "frame": 198,
+      "track_id": 8,
+      "state": "idle",
+      "score": 0.0946,
+      "device": 0.0,
+      "hand_mouth": 0.7507,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        486,
+        286,
+        549,
+        474
+      ]
+    },
+    {
+      "time_seconds": 13.33,
+      "frame": 200,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.1213,
+      "device": 0.0,
+      "hand_mouth": 0.7054,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        416,
+        245,
+        489,
+        441
+      ]
+    },
+    {
+      "time_seconds": 13.87,
+      "frame": 208,
+      "track_id": 8,
+      "state": "approaching_mouth",
+      "score": 0.4,
+      "device": 0.4061,
+      "hand_mouth": 0.7172,
+      "smoke": 0.0,
+      "temporal": 0.2,
+      "confirmed": false,
+      "person_bbox": [
+        483,
+        302,
+        555,
+        478
+      ]
+    },
+    {
+      "time_seconds": 14.0,
+      "frame": 210,
+      "track_id": 8,
+      "state": "held_at_mouth",
+      "score": 0.4,
+      "device": 0.4061,
+      "hand_mouth": 0.7172,
+      "smoke": 0.0,
+      "temporal": 0.5333,
+      "confirmed": false,
+      "person_bbox": [
+        485,
+        311,
+        552,
+        477
+      ]
+    },
+    {
+      "time_seconds": 15.33,
+      "frame": 230,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.1203,
+      "device": 0.0,
+      "hand_mouth": 0.6973,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        417,
+        244,
+        488,
+        442
+      ]
+    },
+    {
+      "time_seconds": 15.47,
+      "frame": 232,
+      "track_id": 8,
+      "state": "cooldown",
+      "score": 0.7467,
+      "device": 0.7705,
+      "hand_mouth": 0.7744,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": true,
+      "person_bbox": [
+        497,
+        298,
+        562,
+        477
+      ]
+    },
+    {
+      "time_seconds": 16.4,
+      "frame": 246,
+      "track_id": 3,
+      "state": "held_at_mouth",
+      "score": 0.4,
+      "device": 0.1247,
+      "hand_mouth": 0.7499,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false,
+      "person_bbox": [
+        415,
+        246,
+        500,
+        442
+      ]
+    },
+    {
+      "time_seconds": 17.6,
+      "frame": 264,
+      "track_id": 9,
+      "state": "idle",
+      "score": 0.0039,
+      "device": 0.0,
+      "hand_mouth": 0.0553,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        286,
+        368,
+        367,
+        477
+      ]
+    },
+    {
+      "time_seconds": 18.93,
+      "frame": 284,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.1554,
+      "device": 0.0,
+      "hand_mouth": 0.7622,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        393,
+        243,
+        503,
+        444
+      ]
+    },
+    {
+      "time_seconds": 20.0,
+      "frame": 300,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.319,
+      "device": 0.5719,
+      "hand_mouth": 0.6862,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        394,
+        245,
+        482,
+        443
+      ]
+    },
+    {
+      "time_seconds": 21.2,
+      "frame": 318,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.1236,
+      "device": 0.0,
+      "hand_mouth": 0.5276,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        392,
+        252,
+        479,
+        457
+      ]
+    },
+    {
+      "time_seconds": 22.53,
+      "frame": 338,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.1108,
+      "device": 0.0,
+      "hand_mouth": 0.6224,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        412,
+        255,
+        482,
+        459
+      ]
+    },
+    {
+      "time_seconds": 23.73,
+      "frame": 356,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.1212,
+      "device": 0.0,
+      "hand_mouth": 0.7048,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        401,
+        254,
+        467,
+        457
+      ]
+    },
+    {
+      "time_seconds": 25.2,
+      "frame": 378,
+      "track_id": 10,
+      "state": "idle",
+      "score": 0.0612,
+      "device": 0.0,
+      "hand_mouth": 0.4854,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        468,
+        284,
+        551,
+        476
+      ]
+    },
+    {
+      "time_seconds": 26.67,
+      "frame": 400,
+      "track_id": 11,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        291,
+        341,
+        380,
+        475
+      ]
+    },
+    {
+      "time_seconds": 31.47,
+      "frame": 472,
+      "track_id": 8,
+      "state": "idle",
+      "score": 0.7525,
+      "device": 0.8723,
+      "hand_mouth": 0.9351,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        462,
+        290,
+        538,
+        479
+      ]
+    },
+    {
+      "time_seconds": 31.6,
+      "frame": 474,
+      "track_id": 8,
+      "state": "cooldown",
+      "score": 0.7529,
+      "device": 0.8723,
+      "hand_mouth": 0.9367,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": true,
+      "person_bbox": [
+        463,
+        291,
+        538,
+        479
+      ]
+    },
+    {
+      "time_seconds": 34.8,
+      "frame": 522,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.1069,
+      "device": 0.0,
+      "hand_mouth": 0.5909,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        398,
+        258,
+        474,
+        458
+      ]
+    },
+    {
+      "time_seconds": 35.07,
+      "frame": 526,
+      "track_id": 3,
+      "state": "held_at_mouth",
+      "score": 0.4,
+      "device": 0.1268,
+      "hand_mouth": 0.7719,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false,
+      "person_bbox": [
+        397,
+        257,
+        472,
+        459
+      ]
+    },
+    {
+      "time_seconds": 37.33,
+      "frame": 560,
+      "track_id": 12,
+      "state": "idle",
+      "score": 0.0365,
+      "device": 0.0,
+      "hand_mouth": 0.29,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        293,
+        375,
+        375,
+        479
+      ]
+    },
+    {
+      "time_seconds": 37.6,
+      "frame": 564,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.1412,
+      "device": 0.0,
+      "hand_mouth": 0.6689,
+      "smoke": 0.0,
+      "temporal": 0.04,
+      "confirmed": false,
+      "person_bbox": [
+        400,
+        259,
+        475,
+        460
+      ]
+    },
+    {
+      "time_seconds": 37.73,
+      "frame": 566,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.1376,
+      "device": 0.0,
+      "hand_mouth": 0.6235,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        400,
+        259,
+        474,
+        459
+      ]
+    },
+    {
+      "time_seconds": 38.27,
+      "frame": 574,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.0614,
+      "device": 0.0,
+      "hand_mouth": 0.3284,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        400,
+        259,
+        476,
+        460
+      ]
+    },
+    {
+      "time_seconds": 41.2,
+      "frame": 618,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.2023,
+      "device": 0.6802,
+      "hand_mouth": 0.232,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        399,
+        257,
+        497,
+        461
+      ]
+    },
+    {
+      "time_seconds": 41.33,
+      "frame": 620,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.2055,
+      "device": 0.6802,
+      "hand_mouth": 0.2365,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        400,
+        258,
+        478,
+        461
+      ]
+    },
+    {
+      "time_seconds": 41.47,
+      "frame": 622,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.2121,
+      "device": 0.6802,
+      "hand_mouth": 0.2672,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        400,
+        257,
+        479,
+        461
+      ]
+    },
+    {
+      "time_seconds": 42.67,
+      "frame": 640,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.1321,
+      "device": 0.0,
+      "hand_mouth": 0.5583,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        395,
+        255,
+        468,
+        461
+      ]
+    },
+    {
+      "time_seconds": 43.2,
+      "frame": 648,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.1415,
+      "device": 0.0,
+      "hand_mouth": 0.6324,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        396,
+        252,
+        459,
+        457
+      ]
+    },
+    {
+      "time_seconds": 44.4,
+      "frame": 666,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.1087,
+      "device": 0.0,
+      "hand_mouth": 0.6057,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        398,
+        251,
+        466,
+        455
+      ]
+    },
+    {
+      "time_seconds": 47.6,
+      "frame": 714,
+      "track_id": 8,
+      "state": "idle",
+      "score": 0.359,
+      "device": 0.1683,
+      "hand_mouth": 0.7365,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        473,
+        292,
+        554,
+        479
+      ]
+    },
+    {
+      "time_seconds": 47.73,
+      "frame": 716,
+      "track_id": 8,
+      "state": "approaching_mouth",
+      "score": 0.3932,
+      "device": 0.3465,
+      "hand_mouth": 0.7874,
+      "smoke": 0.0,
+      "temporal": 0.04,
+      "confirmed": false,
+      "person_bbox": [
+        471,
+        293,
+        554,
+        478
+      ]
+    },
+    {
+      "time_seconds": 47.87,
+      "frame": 718,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.1091,
+      "device": 0.0,
+      "hand_mouth": 0.6091,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        391,
+        256,
+        464,
+        456
+      ]
+    },
+    {
+      "time_seconds": 47.87,
+      "frame": 718,
+      "track_id": 8,
+      "state": "held_at_mouth",
+      "score": 0.4,
+      "device": 0.5222,
+      "hand_mouth": 0.8459,
+      "smoke": 0.0,
+      "temporal": 0.1778,
+      "confirmed": false,
+      "person_bbox": [
+        471,
+        293,
+        554,
+        479
+      ]
+    },
+    {
+      "time_seconds": 49.07,
+      "frame": 736,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.1393,
+      "device": 0.0,
+      "hand_mouth": 0.8485,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        391,
+        254,
+        464,
+        457
+      ]
+    },
+    {
+      "time_seconds": 49.2,
+      "frame": 738,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.1438,
+      "device": 0.0,
+      "hand_mouth": 0.8844,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        391,
+        255,
+        464,
+        456
+      ]
+    },
+    {
+      "time_seconds": 49.47,
+      "frame": 742,
+      "track_id": 8,
+      "state": "cooldown",
+      "score": 0.8263,
+      "device": 0.8342,
+      "hand_mouth": 0.9494,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": true,
+      "person_bbox": [
+        472,
+        292,
+        554,
+        479
+      ]
+    },
+    {
+      "time_seconds": 50.4,
+      "frame": 756,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.1493,
+      "device": 0.0,
+      "hand_mouth": 0.928,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        375,
+        257,
+        465,
+        456
+      ]
+    },
+    {
+      "time_seconds": 53.47,
+      "frame": 802,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.2445,
+      "device": 0.589,
+      "hand_mouth": 0.414,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        375,
+        255,
+        463,
+        457
+      ]
+    },
+    {
+      "time_seconds": 53.73,
+      "frame": 806,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.235,
+      "device": 0.589,
+      "hand_mouth": 0.3317,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        374,
+        255,
+        459,
+        456
+      ]
+    },
+    {
+      "time_seconds": 53.87,
+      "frame": 808,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.235,
+      "device": 0.589,
+      "hand_mouth": 0.3802,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        373,
+        255,
+        457,
+        454
+      ]
+    },
+    {
+      "time_seconds": 54.0,
+      "frame": 810,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.235,
+      "device": 0.589,
+      "hand_mouth": 0.3182,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        373,
+        257,
+        458,
+        456
+      ]
+    },
+    {
+      "time_seconds": 54.13,
+      "frame": 812,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.1058,
+      "device": 0.0,
+      "hand_mouth": 0.3802,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        373,
+        257,
+        459,
+        456
+      ]
+    },
+    {
+      "time_seconds": 54.4,
+      "frame": 816,
+      "track_id": 8,
+      "state": "idle",
+      "score": 0.0814,
+      "device": 0.0,
+      "hand_mouth": 0.3124,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        451,
+        298,
+        534,
+        473
+      ]
+    },
+    {
+      "time_seconds": 54.93,
+      "frame": 824,
+      "track_id": 13,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        314,
+        378,
+        379,
+        479
+      ]
+    },
+    {
+      "time_seconds": 55.33,
+      "frame": 830,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.1142,
+      "device": 0.0,
+      "hand_mouth": 0.4475,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        374,
+        255,
+        463,
+        451
+      ]
+    },
+    {
+      "time_seconds": 59.2,
+      "frame": 888,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.1236,
+      "device": 0.0,
+      "hand_mouth": 0.7239,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        391,
+        256,
+        463,
+        456
+      ]
+    },
+    {
+      "time_seconds": 59.87,
+      "frame": 898,
+      "track_id": 8,
+      "state": "approaching_mouth",
+      "score": 0.1034,
+      "device": 0.0,
+      "hand_mouth": 0.5632,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        477,
+        305,
+        553,
+        478
+      ]
+    },
+    {
+      "time_seconds": 60.0,
+      "frame": 900,
+      "track_id": 14,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        316,
+        338,
+        376,
+        477
+      ]
+    },
+    {
+      "time_seconds": 60.4,
+      "frame": 906,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.142,
+      "device": 0.0,
+      "hand_mouth": 0.8702,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        391,
+        257,
+        476,
+        454
+      ]
+    },
+    {
+      "time_seconds": 60.8,
+      "frame": 912,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.1453,
+      "device": 0.0,
+      "hand_mouth": 0.8964,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        399,
+        257,
+        476,
+        462
+      ]
+    },
+    {
+      "time_seconds": 61.33,
+      "frame": 920,
+      "track_id": 8,
+      "state": "held_at_mouth",
+      "score": 0.3799,
+      "device": 0.3026,
+      "hand_mouth": 0.7364,
+      "smoke": 0.0,
+      "temporal": 0.1778,
+      "confirmed": false,
+      "person_bbox": [
+        476,
+        298,
+        555,
+        478
+      ]
+    },
+    {
+      "time_seconds": 61.87,
+      "frame": 928,
+      "track_id": 15,
+      "state": "approaching_mouth",
+      "score": 0.4,
+      "device": 0.7194,
+      "hand_mouth": 0.9091,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        471,
+        295,
+        553,
+        479
+      ]
+    },
+    {
+      "time_seconds": 62.0,
+      "frame": 930,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.1531,
+      "device": 0.0,
+      "hand_mouth": 0.9576,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        404,
+        264,
+        490,
+        466
+      ]
+    },
+    {
+      "time_seconds": 62.0,
+      "frame": 930,
+      "track_id": 15,
+      "state": "held_at_mouth",
+      "score": 0.3916,
+      "device": 0.3597,
+      "hand_mouth": 0.731,
+      "smoke": 0.0,
+      "temporal": 0.0889,
+      "confirmed": false,
+      "person_bbox": [
+        466,
+        297,
+        553,
+        478
+      ]
+    },
+    {
+      "time_seconds": 63.2,
+      "frame": 948,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.3951,
+      "device": 0.114,
+      "hand_mouth": 0.9584,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        407,
+        267,
+        491,
+        466
+      ]
+    },
+    {
+      "time_seconds": 63.33,
+      "frame": 950,
+      "track_id": 3,
+      "state": "held_at_mouth",
+      "score": 0.4,
+      "device": 0.114,
+      "hand_mouth": 0.9584,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false,
+      "person_bbox": [
+        406,
+        267,
+        490,
+        467
+      ]
+    },
+    {
+      "time_seconds": 63.6,
+      "frame": 954,
+      "track_id": 15,
+      "state": "cooldown",
+      "score": 0.7146,
+      "device": 0.6083,
+      "hand_mouth": 0.9379,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": true,
+      "person_bbox": [
+        475,
+        300,
+        551,
+        477
+      ]
+    },
+    {
+      "time_seconds": 66.0,
+      "frame": 990,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.1167,
+      "device": 0.0,
+      "hand_mouth": 0.4906,
+      "smoke": 0.0,
+      "temporal": 0.04,
+      "confirmed": false,
+      "person_bbox": [
+        410,
+        262,
+        485,
+        470
+      ]
+    },
+    {
+      "time_seconds": 66.13,
+      "frame": 992,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.1127,
+      "device": 0.0,
+      "hand_mouth": 0.459,
+      "smoke": 0.0,
+      "temporal": 0.04,
+      "confirmed": false,
+      "person_bbox": [
+        409,
+        262,
+        484,
+        470
+      ]
+    },
+    {
+      "time_seconds": 67.2,
+      "frame": 1008,
+      "track_id": 16,
+      "state": "idle",
+      "score": 0.0696,
+      "device": 0.0,
+      "hand_mouth": 0.5523,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        479,
+        301,
+        549,
+        477
+      ]
+    },
+    {
+      "time_seconds": 67.33,
+      "frame": 1010,
+      "track_id": 3,
+      "state": "idle",
+      "score": 0.114,
+      "device": 0.0,
+      "hand_mouth": 0.4693,
+      "smoke": 0.0,
+      "temporal": 0.04,
+      "confirmed": false,
+      "person_bbox": [
+        409,
+        264,
+        489,
+        468
+      ]
+    },
+    {
+      "time_seconds": 67.73,
+      "frame": 1016,
+      "track_id": 3,
+      "state": "approaching_mouth",
+      "score": 0.4,
+      "device": 0.3775,
+      "hand_mouth": 0.6388,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        409,
+        264,
+        486,
+        469
+      ]
+    },
+    {
+      "time_seconds": 67.87,
+      "frame": 1018,
+      "track_id": 3,
+      "state": "held_at_mouth",
+      "score": 0.4,
+      "device": 0.3878,
+      "hand_mouth": 0.7318,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false,
+      "person_bbox": [
+        409,
+        264,
+        486,
+        469
+      ]
+    },
+    {
+      "time_seconds": 68.27,
+      "frame": 1024,
+      "track_id": 16,
+      "state": "approaching_mouth",
+      "score": 0.1047,
+      "device": 0.0,
+      "hand_mouth": 0.6479,
+      "smoke": 0.0,
+      "temporal": 0.32,
+      "confirmed": false,
+      "person_bbox": [
+        475,
+        302,
+        549,
+        477
+      ]
+    },
+    {
+      "time_seconds": 69.47,
+      "frame": 1042,
+      "track_id": 16,
+      "state": "idle",
+      "score": 0.1239,
+      "device": 0.0,
+      "hand_mouth": 0.7259,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        480,
+        301,
+        550,
+        476
+      ]
+    },
+    {
+      "time_seconds": 71.07,
+      "frame": 1066,
+      "track_id": 16,
+      "state": "approaching_mouth",
+      "score": 0.1224,
+      "device": 0.0,
+      "hand_mouth": 0.7145,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        481,
+        303,
+        553,
+        478
+      ]
+    },
+    {
+      "time_seconds": 72.27,
+      "frame": 1084,
+      "track_id": 16,
+      "state": "idle",
+      "score": 0.1063,
+      "device": 0.0,
+      "hand_mouth": 0.5866,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        488,
+        291,
+        566,
+        477
+      ]
+    },
+    {
+      "time_seconds": 73.2,
+      "frame": 1098,
+      "track_id": 16,
+      "state": "approaching_mouth",
+      "score": 0.1087,
+      "device": 0.0,
+      "hand_mouth": 0.6058,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        469,
+        308,
+        554,
+        478
+      ]
+    },
+    {
+      "time_seconds": 73.47,
+      "frame": 1102,
+      "track_id": 16,
+      "state": "held_at_mouth",
+      "score": 0.4,
+      "device": 0.1401,
+      "hand_mouth": 0.6238,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false,
+      "person_bbox": [
+        469,
+        309,
+        554,
+        478
+      ]
+    },
+    {
+      "time_seconds": 74.67,
+      "frame": 1120,
+      "track_id": 16,
+      "state": "cooldown",
+      "score": 0.7078,
+      "device": 0.6683,
+      "hand_mouth": 0.9251,
+      "smoke": 0.0,
+      "temporal": 0.8,
+      "confirmed": true,
+      "person_bbox": [
+        475,
+        309,
+        550,
+        474
+      ]
+    },
+    {
+      "time_seconds": 77.73,
+      "frame": 1166,
+      "track_id": 17,
+      "state": "idle",
+      "score": 0.0041,
+      "device": 0.0,
+      "hand_mouth": 0.0581,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        398,
+        183,
+        432,
+        309
+      ]
+    },
+    {
+      "time_seconds": 78.27,
+      "frame": 1174,
+      "track_id": 18,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        543,
+        373,
+        622,
+        475
+      ]
+    },
+    {
+      "time_seconds": 79.33,
+      "frame": 1190,
+      "track_id": 16,
+      "state": "idle",
+      "score": 0.0692,
+      "device": 0.0,
+      "hand_mouth": 0.3847,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        442,
+        326,
+        546,
+        476
+      ]
+    },
+    {
+      "time_seconds": 79.47,
+      "frame": 1192,
+      "track_id": 15,
+      "state": "idle",
+      "score": 0.4,
+      "device": 0.6094,
+      "hand_mouth": 0.4383,
+      "smoke": 0.0,
+      "temporal": 0.36,
+      "confirmed": false,
+      "person_bbox": [
+        390,
+        266,
+        493,
+        469
+      ]
+    },
+    {
+      "time_seconds": 79.6,
+      "frame": 1194,
+      "track_id": 19,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        310,
+        272,
+        393,
+        450
+      ]
+    },
+    {
+      "time_seconds": 79.6,
+      "frame": 1194,
+      "track_id": 15,
+      "state": "approaching_mouth",
+      "score": 0.4,
+      "device": 0.6094,
+      "hand_mouth": 0.8624,
+      "smoke": 0.0,
+      "temporal": 0.36,
+      "confirmed": false,
+      "person_bbox": [
+        397,
+        264,
+        491,
+        458
+      ]
+    },
+    {
+      "time_seconds": 80.53,
+      "frame": 1208,
+      "track_id": 15,
+      "state": "idle",
+      "score": 0.1031,
+      "device": 0.0,
+      "hand_mouth": 0.1663,
+      "smoke": 0.0,
+      "temporal": 0.36,
+      "confirmed": false,
+      "person_bbox": [
+        387,
+        271,
+        447,
+        447
+      ]
+    },
+    {
+      "time_seconds": 82.0,
+      "frame": 1230,
+      "track_id": 15,
+      "state": "approaching_mouth",
+      "score": 0.237,
+      "device": 0.5868,
+      "hand_mouth": 0.3881,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        398,
+        279,
+        492,
+        477
+      ]
+    },
+    {
+      "time_seconds": 82.8,
+      "frame": 1242,
+      "track_id": 15,
+      "state": "idle",
+      "score": 0.0607,
+      "device": 0.0,
+      "hand_mouth": 0.1999,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        376,
+        286,
+        475,
+        475
+      ]
+    },
+    {
+      "time_seconds": 82.93,
+      "frame": 1244,
+      "track_id": 14,
+      "state": "approaching_mouth",
+      "score": 0.2059,
+      "device": 0.6061,
+      "hand_mouth": 0.2705,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        315,
+        270,
+        378,
+        468
+      ]
+    },
+    {
+      "time_seconds": 83.07,
+      "frame": 1246,
+      "track_id": 14,
+      "state": "idle",
+      "score": 0.2059,
+      "device": 0.6061,
+      "hand_mouth": 0.1821,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        313,
+        269,
+        378,
+        468
+      ]
+    },
+    {
+      "time_seconds": 84.0,
+      "frame": 1260,
+      "track_id": 20,
+      "state": "idle",
+      "score": 0.0236,
+      "device": 0.0,
+      "hand_mouth": 0.1876,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        391,
+        234,
+        463,
+        372
+      ]
+    },
+    {
+      "time_seconds": 84.4,
+      "frame": 1266,
+      "track_id": 21,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        373,
+        146,
+        433,
+        270
+      ]
+    },
+    {
+      "time_seconds": 85.6,
+      "frame": 1284,
+      "track_id": 22,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        526,
+        376,
+        625,
+        477
+      ]
+    },
+    {
+      "time_seconds": 86.8,
+      "frame": 1302,
+      "track_id": 18,
+      "state": "approaching_mouth",
+      "score": 0.3007,
+      "device": 0.1246,
+      "hand_mouth": 0.6032,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        481,
+        271,
+        553,
+        470
+      ]
+    },
+    {
+      "time_seconds": 86.93,
+      "frame": 1304,
+      "track_id": 18,
+      "state": "held_at_mouth",
+      "score": 0.3887,
+      "device": 0.1246,
+      "hand_mouth": 0.6032,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false,
+      "person_bbox": [
+        480,
+        271,
+        554,
+        465
+      ]
+    },
+    {
+      "time_seconds": 87.07,
+      "frame": 1306,
+      "track_id": 18,
+      "state": "lowering_hand",
+      "score": 0.3887,
+      "device": 0.1246,
+      "hand_mouth": 0.4888,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false,
+      "person_bbox": [
+        480,
+        271,
+        555,
+        460
+      ]
+    },
+    {
+      "time_seconds": 87.47,
+      "frame": 1312,
+      "track_id": 23,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        410,
+        373,
+        476,
+        476
+      ]
+    },
+    {
+      "time_seconds": 87.47,
+      "frame": 1312,
+      "track_id": 18,
+      "state": "idle",
+      "score": 0.1353,
+      "device": 0.0,
+      "hand_mouth": 0.6032,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        476,
+        275,
+        551,
+        470
+      ]
+    },
+    {
+      "time_seconds": 88.67,
+      "frame": 1330,
+      "track_id": 15,
+      "state": "approaching_mouth",
+      "score": 0.2251,
+      "device": 0.6097,
+      "hand_mouth": 0.3376,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        365,
+        298,
+        442,
+        477
+      ]
+    },
+    {
+      "time_seconds": 89.33,
+      "frame": 1340,
+      "track_id": 20,
+      "state": "approaching_mouth",
+      "score": 0.3045,
+      "device": 0.5724,
+      "hand_mouth": 0.5775,
+      "smoke": 0.0,
+      "temporal": 0.32,
+      "confirmed": false,
+      "person_bbox": [
+        393,
+        236,
+        468,
+        373
+      ]
+    },
+    {
+      "time_seconds": 89.6,
+      "frame": 1344,
+      "track_id": 15,
+      "state": "held_at_mouth",
+      "score": 0.186,
+      "device": 0.0,
+      "hand_mouth": 0.6956,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false,
+      "person_bbox": [
+        367,
+        299,
+        446,
+        475
+      ]
+    },
+    {
+      "time_seconds": 89.6,
+      "frame": 1344,
+      "track_id": 20,
+      "state": "held_at_mouth",
+      "score": 0.4,
+      "device": 0.1908,
+      "hand_mouth": 0.6197,
+      "smoke": 0.0,
+      "temporal": 0.8889,
+      "confirmed": false,
+      "person_bbox": [
+        391,
+        240,
+        469,
+        372
+      ]
+    },
+    {
+      "time_seconds": 90.53,
+      "frame": 1358,
+      "track_id": 20,
+      "state": "lowering_hand",
+      "score": 0.0991,
+      "device": 0.0,
+      "hand_mouth": 0.211,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false,
+      "person_bbox": [
+        395,
+        239,
+        471,
+        362
+      ]
+    },
+    {
+      "time_seconds": 90.67,
+      "frame": 1360,
+      "track_id": 20,
+      "state": "idle",
+      "score": 0.0771,
+      "device": 0.0,
+      "hand_mouth": 0.1451,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        395,
+        240,
+        470,
+        361
+      ]
+    },
+    {
+      "time_seconds": 92.13,
+      "frame": 1382,
+      "track_id": 15,
+      "state": "idle",
+      "score": 0.141,
+      "device": 0.0,
+      "hand_mouth": 0.6697,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        366,
+        294,
+        442,
+        479
+      ]
+    },
+    {
+      "time_seconds": 92.27,
+      "frame": 1384,
+      "track_id": 15,
+      "state": "approaching_mouth",
+      "score": 0.1396,
+      "device": 0.0,
+      "hand_mouth": 0.6585,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        367,
+        294,
+        443,
+        479
+      ]
+    },
+    {
+      "time_seconds": 92.4,
+      "frame": 1386,
+      "track_id": 15,
+      "state": "held_at_mouth",
+      "score": 0.1781,
+      "device": 0.0,
+      "hand_mouth": 0.6498,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false,
+      "person_bbox": [
+        367,
+        294,
+        443,
+        479
+      ]
+    },
+    {
+      "time_seconds": 92.67,
+      "frame": 1390,
+      "track_id": 24,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        438,
+        352,
+        502,
+        478
+      ]
+    },
+    {
+      "time_seconds": 94.8,
+      "frame": 1422,
+      "track_id": 15,
+      "state": "lowering_hand",
+      "score": 0.076,
+      "device": 0.0,
+      "hand_mouth": 0.3037,
+      "smoke": 0.0,
+      "temporal": 1.0,
+      "confirmed": false,
+      "person_bbox": [
+        361,
+        289,
+        452,
+        477
+      ]
+    },
+    {
+      "time_seconds": 94.93,
+      "frame": 1424,
+      "track_id": 15,
+      "state": "idle",
+      "score": 0.054,
+      "device": 0.0,
+      "hand_mouth": 0.2212,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        364,
+        288,
+        457,
+        477
+      ]
+    },
+    {
+      "time_seconds": 96.13,
+      "frame": 1442,
+      "track_id": 25,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        418,
+        378,
+        478,
+        478
+      ]
+    },
+    {
+      "time_seconds": 98.53,
+      "frame": 1478,
+      "track_id": 26,
+      "state": "idle",
+      "score": 0.0086,
+      "device": 0.0,
+      "hand_mouth": 0.1223,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        461,
+        221,
+        520,
+        414
+      ]
+    },
+    {
+      "time_seconds": 98.53,
+      "frame": 1478,
+      "track_id": 27,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        480,
+        277,
+        548,
+        477
+      ]
+    },
+    {
+      "time_seconds": 100.27,
+      "frame": 1504,
+      "track_id": 15,
+      "state": "approaching_mouth",
+      "score": 0.2359,
+      "device": 0.6458,
+      "hand_mouth": 0.364,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        372,
+        290,
+        465,
+        478
+      ]
+    },
+    {
+      "time_seconds": 101.33,
+      "frame": 1520,
+      "track_id": 15,
+      "state": "idle",
+      "score": 0.0628,
+      "device": 0.0,
+      "hand_mouth": 0.2034,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        374,
+        290,
+        453,
+        477
+      ]
+    },
+    {
+      "time_seconds": 102.67,
+      "frame": 1540,
+      "track_id": 28,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        379,
+        304,
+        479,
+        478
+      ]
+    },
+    {
+      "time_seconds": 109.2,
+      "frame": 1638,
+      "track_id": 29,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        421,
+        225,
+        500,
+        382
+      ]
+    },
+    {
+      "time_seconds": 112.67,
+      "frame": 1690,
+      "track_id": 30,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        502,
+        222,
+        559,
+        370
+      ]
+    },
+    {
+      "time_seconds": 113.47,
+      "frame": 1702,
+      "track_id": 31,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        486,
+        370,
+        567,
+        479
+      ]
+    },
+    {
+      "time_seconds": 114.0,
+      "frame": 1710,
+      "track_id": 32,
+      "state": "idle",
+      "score": 0.0412,
+      "device": 0.0,
+      "hand_mouth": 0.327,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        347,
+        283,
+        421,
+        475
+      ]
+    },
+    {
+      "time_seconds": 118.27,
+      "frame": 1774,
+      "track_id": 20,
+      "state": "approaching_mouth",
+      "score": 0.2877,
+      "device": 0.621,
+      "hand_mouth": 0.5576,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        346,
+        281,
+        417,
+        474
+      ]
+    },
+    {
+      "time_seconds": 119.07,
+      "frame": 1786,
+      "track_id": 20,
+      "state": "idle",
+      "score": 0.0678,
+      "device": 0.0,
+      "hand_mouth": 0.2596,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        321,
+        298,
+        408,
+        477
+      ]
+    },
+    {
+      "time_seconds": 120.4,
+      "frame": 1806,
+      "track_id": 20,
+      "state": "approaching_mouth",
+      "score": 0.3445,
+      "device": 0.7705,
+      "hand_mouth": 0.4962,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        389,
+        279,
+        449,
+        468
+      ]
+    },
+    {
+      "time_seconds": 121.87,
+      "frame": 1828,
+      "track_id": 28,
+      "state": "approaching_mouth",
+      "score": 0.2695,
+      "device": 0.5672,
+      "hand_mouth": 0.4622,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        347,
+        243,
+        412,
+        446
+      ]
+    },
+    {
+      "time_seconds": 122.0,
+      "frame": 1830,
+      "track_id": 28,
+      "state": "idle",
+      "score": 0.2695,
+      "device": 0.5672,
+      "hand_mouth": 0.1147,
+      "smoke": 0.0,
+      "temporal": 0.45,
+      "confirmed": false,
+      "person_bbox": [
+        352,
+        243,
+        413,
+        432
+      ]
+    },
+    {
+      "time_seconds": 122.13,
+      "frame": 1832,
+      "track_id": 20,
+      "state": "idle",
+      "score": 0.1253,
+      "device": 0.0,
+      "hand_mouth": 0.4351,
+      "smoke": 0.0,
+      "temporal": 0.16,
+      "confirmed": false,
+      "person_bbox": [
+        407,
+        255,
+        457,
+        433
+      ]
+    },
+    {
+      "time_seconds": 122.27,
+      "frame": 1834,
+      "track_id": 33,
+      "state": "idle",
+      "score": 0.0675,
+      "device": 0.0,
+      "hand_mouth": 0.536,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false,
+      "person_bbox": [
+        375,
+        162,
+        427,
+        316
+      ]
+    }
+  ]
+}

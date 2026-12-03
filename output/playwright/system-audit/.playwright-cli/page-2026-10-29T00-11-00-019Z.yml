@@ -1,0 +1,94 @@
+- generic [ref=e3]:
+  - link "Bỏ qua điều hướng" [ref=e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Điều hướng chính" [ref=e5]:
+    - generic [ref=e11]:
+      - strong [ref=e12]: VapeGuard
+      - generic [ref=e13]: An toàn học đường
+    - navigation [ref=e14]:
+      - paragraph [ref=e15]: Nhà trường
+      - button "Tổng quan" [ref=e16] [cursor=pointer]
+      - button "Camera" [ref=e24] [cursor=pointer]
+      - button "Sự kiện" [ref=e29] [cursor=pointer]
+      - button "Học sinh" [ref=e34] [cursor=pointer]
+      - button "Huấn luyện" [ref=e40] [cursor=pointer]
+    - generic [ref=e59]:
+      - strong [ref=e60]: Dữ liệu học sinh
+      - generic [ref=e61]: Nội bộ · cần người xác minh
+    - generic [ref=e62]:
+      - text: Hệ thống nội bộ
+      - generic [ref=e64]: v0.2
+  - main [ref=e65]:
+    - generic [ref=e66]:
+      - generic [ref=e67]:
+        - generic [ref=e68]: Trung tâm an toàn học đường
+        - heading "Quản lý camera" [level=1] [ref=e204]
+        - paragraph [ref=e70]: USB webcam và RTSP/IP camera trong mạng nội bộ
+      - generic [ref=e71]:
+        - generic [ref=e72]: Khuôn viên chính
+        - generic [ref=e78]: 0 camera online
+        - button "Làm mới dữ liệu" [ref=e80] [cursor=pointer]
+    - generic [ref=e205]:
+      - generic [ref=e206]:
+        - generic [ref=e207]:
+          - heading "1 camera đã cấu hình" [level=2] [ref=e208]
+          - paragraph [ref=e209]: Mỗi camera có tracker và ID tạm thời độc lập.
+        - button "Thêm camera" [active] [ref=e210] [cursor=pointer]
+      - article [ref=e213]:
+        - article [ref=e214]:
+          - generic [ref=e215]:
+            - generic [ref=e216]: Khong the mo camera
+            - generic [ref=e221]: error
+          - generic [ref=e224]:
+            - strong [ref=e225]: Camera cổng A
+            - generic [ref=e226]: Cổng chính - Khu A
+        - generic [ref=e233]:
+          - generic [ref=e234]:
+            - generic [ref=e235]:
+              - term [ref=e236]: Nguồn
+              - definition [ref=e237]: USB 0
+            - generic [ref=e238]:
+              - term [ref=e239]: Ngưỡng
+              - definition [ref=e240]: 72%
+            - generic [ref=e241]:
+              - term [ref=e242]: Xử lý
+              - definition [ref=e243]: 1/2 khung hình
+          - generic [ref=e244]:
+            - button "Khởi động" [ref=e245] [cursor=pointer]
+            - button "Xóa Camera cổng A" [ref=e252] [cursor=pointer]
+  - dialog [ref=e256]:
+    - generic [ref=e257]:
+      - generic [ref=e258]:
+        - heading "Thêm camera" [level=2] [ref=e259]
+        - paragraph [ref=e260]: USB index hoặc đường dẫn RTSP trong mạng nội bộ.
+      - button "Đóng" [ref=e261] [cursor=pointer]
+    - generic [ref=e265]:
+      - generic [ref=e266]:
+        - text: ID camera
+        - textbox "ID camera Chữ thường, số, gạch ngang hoặc gạch dưới." [ref=e267]:
+          - /placeholder: camera-hanh-lang-a
+        - generic [ref=e268]: Chữ thường, số, gạch ngang hoặc gạch dưới.
+      - generic [ref=e269]:
+        - generic [ref=e270]:
+          - text: Tên camera
+          - textbox "Tên camera" [ref=e271]:
+            - /placeholder: Camera hành lang A
+        - generic [ref=e272]:
+          - text: Khu vực
+          - textbox "Khu vực" [ref=e273]:
+            - /placeholder: Tầng 2 · Khu A
+      - generic [ref=e274]:
+        - text: Nguồn
+        - textbox "Nguồn" [ref=e275]:
+          - /placeholder: 0 hoặc rtsp://...
+          - text: "0"
+      - generic [ref=e276]:
+        - generic [ref=e277]:
+          - text: Xử lý mỗi N frame
+          - spinbutton "Xử lý mỗi N frame" [ref=e278]: "2"
+        - generic [ref=e279]:
+          - text: Ngưỡng cảnh báo
+          - spinbutton "Ngưỡng cảnh báo" [ref=e280]: "0.72"
+      - generic [ref=e281]:
+        - button "Hủy" [ref=e282] [cursor=pointer]
+        - button "Thêm camera" [ref=e283] [cursor=pointer]

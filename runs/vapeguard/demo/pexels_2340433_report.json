@@ -1,0 +1,101 @@
+{
+  "source": "/home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong truong hoc/data/demo/source_vape_pexels_2340433.mp4",
+  "output": "/home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong truong hoc/runs/vapeguard/demo/pexels_2340433_annotated.mp4",
+  "fps": 29.97002997002997,
+  "frames": 480,
+  "duration_seconds": 16.02,
+  "threshold": 0.6,
+  "model": "/home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong truong hoc/models/vape_best.pt",
+  "max_score": 0.11,
+  "max_device": 0.0,
+  "max_hand_mouth": 0.0,
+  "max_smoke": 0.0,
+  "confirmed_event_count": 0,
+  "confirmed_events": [],
+  "timeline": [
+    {
+      "time_seconds": 0.0,
+      "frame": 0,
+      "track_id": 1,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 1.17,
+      "frame": 35,
+      "track_id": 1,
+      "state": "approaching_mouth",
+      "score": 0.0428,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.2141,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 3.67,
+      "frame": 110,
+      "track_id": 1,
+      "state": "idle",
+      "score": 0.0737,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.55,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 6.07,
+      "frame": 182,
+      "track_id": 1,
+      "state": "approaching_mouth",
+      "score": 0.0874,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.55,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 8.58,
+      "frame": 257,
+      "track_id": 1,
+      "state": "idle",
+      "score": 0.11,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.55,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 12.08,
+      "frame": 362,
+      "track_id": 1,
+      "state": "approaching_mouth",
+      "score": 0.11,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.55,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 14.58,
+      "frame": 437,
+      "track_id": 1,
+      "state": "idle",
+      "score": 0.0,
+      "device": 0.0,
+      "hand_mouth": 0.0,
+      "smoke": 0.0,
+      "temporal": 0.55,
+      "confirmed": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+cameras:
+- name: CAM · Cầu thang nhà C
+  zone: Cầu thang nhà C
+  source: '0'
+  enabled: true
+  process_every_n: 2
+  min_score: 0.65
+  id: cau-thang-nha-c-j6k1
+- name: CAM · Cổng trường chính
+  zone: Cổng trường chính
+  source: '0'
+  enabled: true
+  process_every_n: 2
+  min_score: 0.65
+  id: cong-truong-chinh-qq8z

@@ -1,0 +1,40 @@
+- generic [ref=f1e3]:
+  - link "Bỏ qua điều hướng" [ref=f1e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Điều hướng chính" [ref=f1e5]:
+    - generic [ref=f1e11]:
+      - strong [ref=f1e12]: VapeGuard
+      - generic [ref=f1e13]: AI Vision
+    - navigation [ref=f1e14]:
+      - paragraph [ref=f1e15]: Vận hành
+      - button "Tổng quan" [ref=f1e16] [cursor=pointer]
+      - button "Camera" [ref=f1e24] [cursor=pointer]
+      - button "Sự kiện" [ref=f1e29] [cursor=pointer]
+      - button "Học sinh" [active] [ref=f1e34] [cursor=pointer]
+      - button "Huấn luyện" [ref=f1e40] [cursor=pointer]
+    - generic [ref=f1e59]:
+      - strong [ref=f1e60]: Dữ liệu nội bộ
+      - generic [ref=f1e61]: Nhận diện cần người xác minh
+    - generic [ref=f1e62]:
+      - text: Hệ thống nội bộ
+      - generic [ref=f1e64]: v0.2
+  - main [ref=f1e65]:
+    - generic [ref=f1e66]:
+      - button "Mở menu" [ref=f1e67] [cursor=pointer]
+      - heading "Cơ sở dữ liệu học sinh" [level=1] [ref=f1e186]
+      - button "Làm mới dữ liệu" [ref=f1e72] [cursor=pointer]
+    - generic [ref=f1e187]:
+      - generic [ref=f1e188]:
+        - generic [ref=f1e195]:
+          - strong [ref=f1e196]: Đối sánh khuôn mặt đang tắt
+          - paragraph [ref=f1e197]: Chỉ đối sánh khi có sự kiện; mọi kết quả phải được người có thẩm quyền xác minh.
+        - generic [ref=f1e198]: FACE_RECOGNITION_ENABLED=false
+      - generic [ref=f1e199]:
+        - generic [ref=f1e200]:
+          - heading "0 hồ sơ đã đăng ký" [level=2] [ref=f1e201]
+          - paragraph [ref=f1e202]: Ảnh gốc và đặc trưng khuôn mặt được lưu cục bộ trong hệ thống nội bộ.
+        - button "Thêm học sinh" [ref=f1e203] [cursor=pointer]
+      - generic [ref=f1e208]:
+        - strong [ref=f1e214]: Chưa có hồ sơ
+        - paragraph [ref=f1e215]: Đăng ký ảnh chính diện rõ nét sau khi đã có căn cứ và sự đồng thuận hợp lệ.
+        - button "Thêm học sinh" [ref=f1e216] [cursor=pointer]

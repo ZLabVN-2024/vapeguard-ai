@@ -114,7 +114,7 @@ Khi khởi động, ESP32 thử kết nối Wi-Fi trong 10 giây:
 - ESP32 tiếp tục thử kết nối lại Wi-Fi sau mỗi 10 giây.
 - Khi mạng phục hồi, thiết bị tự gửi lại trạng thái hiện tại lên Firebase.
 
-Sao chép `secrets.example.h` thành `secrets.h` trong cùng thư mục rồi điền Wi-Fi và Firebase của bạn. `secrets.h` được Git bỏ qua. Nếu chưa tạo tệp này, firmware dùng các giá trị mẫu trong `secrets.example.h`:
+Sao chép `secrets.example.h` thành `secrets.h` trong cùng thư mục rồi điền Wi-Fi và Firebase của bạn. `secrets.h` chứa cấu hình kết nối hiện tại và được đưa vào repository theo yêu cầu của chủ dự án. Nếu chưa tạo tệp này, firmware dùng các giá trị mẫu trong `secrets.example.h`:
 
 ```cpp
 constexpr char WIFI_TEN[] = "...";

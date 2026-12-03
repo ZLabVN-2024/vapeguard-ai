@@ -1,0 +1,58 @@
+- generic [ref=e3]:
+  - link "Bỏ qua điều hướng" [ref=e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Điều hướng chính" [ref=e5]:
+    - generic [ref=e11]:
+      - strong [ref=e12]: VapeGuard
+      - generic [ref=e13]: An toàn học đường
+    - navigation [ref=e14]:
+      - paragraph [ref=e15]: Nhà trường
+      - button "Tổng quan" [ref=e16] [cursor=pointer]
+      - button "Camera" [active] [ref=e24] [cursor=pointer]
+      - button "Sự kiện" [ref=e29] [cursor=pointer]
+      - button "Học sinh" [ref=e34] [cursor=pointer]
+      - button "Huấn luyện" [ref=e40] [cursor=pointer]
+    - generic [ref=e59]:
+      - strong [ref=e60]: Dữ liệu học sinh
+      - generic [ref=e61]: Nội bộ · cần người xác minh
+    - generic [ref=e62]:
+      - text: Hệ thống nội bộ
+      - generic [ref=e64]: v0.2
+  - main [ref=e65]:
+    - generic [ref=e66]:
+      - generic [ref=e67]:
+        - generic [ref=e68]: Trung tâm an toàn học đường
+        - heading "Quản lý camera" [level=1] [ref=e204]
+        - paragraph [ref=e70]: USB webcam và RTSP/IP camera trong mạng nội bộ
+      - generic [ref=e71]:
+        - generic [ref=e72]: Khuôn viên chính
+        - generic [ref=e78]: 0 camera online
+        - button "Làm mới dữ liệu" [ref=e80] [cursor=pointer]
+    - generic [ref=e205]:
+      - generic [ref=e206]:
+        - generic [ref=e207]:
+          - heading "1 camera đã cấu hình" [level=2] [ref=e208]
+          - paragraph [ref=e209]: Mỗi camera có tracker và ID tạm thời độc lập.
+        - button "Thêm camera" [ref=e210] [cursor=pointer]
+      - article [ref=e213]:
+        - article [ref=e214]:
+          - generic [ref=e215]:
+            - generic [ref=e216]: Khong the mo camera
+            - generic [ref=e221]: error
+          - generic [ref=e224]:
+            - strong [ref=e225]: Camera cổng A
+            - generic [ref=e226]: Cổng chính - Khu A
+        - generic [ref=e233]:
+          - generic [ref=e234]:
+            - generic [ref=e235]:
+              - term [ref=e236]: Nguồn
+              - definition [ref=e237]: USB 0
+            - generic [ref=e238]:
+              - term [ref=e239]: Ngưỡng
+              - definition [ref=e240]: 72%
+            - generic [ref=e241]:
+              - term [ref=e242]: Xử lý
+              - definition [ref=e243]: 1/2 khung hình
+          - generic [ref=e244]:
+            - button "Khởi động" [ref=e245] [cursor=pointer]
+            - button "Xóa Camera cổng A" [ref=e252] [cursor=pointer]

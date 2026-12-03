@@ -1,0 +1,66 @@
+{
+  "source": "/home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong truong hoc/data/demo/positive/student_vape_courtyard_2340433.mp4",
+  "output": "/home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong truong hoc/data/demo/results/student_vape_courtyard_annotated.mp4",
+  "fps": 29.97002997002997,
+  "frames": 480,
+  "duration_seconds": 16.02,
+  "threshold": 0.6,
+  "model": "/home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong truong hoc/models/vape_best.pt",
+  "max_score": 0.8784,
+  "max_device": 0.8643,
+  "max_hand_mouth": 0.88,
+  "max_smoke": 0.9683,
+  "confirmed_event_count": 1,
+  "confirmed_events": [
+    {
+      "time_seconds": 2.0,
+      "frame": 60,
+      "track_id": 1,
+      "state": "cooldown",
+      "score": 0.7608,
+      "device": 0.8315,
+      "hand_mouth": 0.88,
+      "smoke": 0.1769,
+      "temporal": 0.8008,
+      "confirmed": true
+    }
+  ],
+  "timeline": [
+    {
+      "time_seconds": 0.0,
+      "frame": 0,
+      "track_id": 1,
+      "state": "approaching_mouth",
+      "score": 0.4796,
+      "device": 0.4688,
+      "hand_mouth": 0.88,
+      "smoke": 0.0,
+      "temporal": 0.0,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 0.03,
+      "frame": 1,
+      "track_id": 1,
+      "state": "held_at_mouth",
+      "score": 0.4839,
+      "device": 0.4722,
+      "hand_mouth": 0.88,
+      "smoke": 0.0,
+      "temporal": 0.0133,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 2.0,
+      "frame": 60,
+      "track_id": 1,
+      "state": "cooldown",
+      "score": 0.7608,
+      "device": 0.8315,
+      "hand_mouth": 0.88,
+      "smoke": 0.1769,
+      "temporal": 0.8008,
+      "confirmed": true
+    }
+  ]
+}

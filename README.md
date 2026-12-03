@@ -193,10 +193,17 @@ Trạng thái kiểm thử checkpoint hiện tại: cả hai mẫu dương tính
 - [Smoking_person v3](https://universe.roboflow.com/visionwork/smoking_person/dataset/3), CC BY 4.0.
 - [Ultralytics multi-object tracking](https://docs.ultralytics.com/modes/track/), ByteTrack cho camera cố định.
 
-## Nội dung repository public
+## Nội dung repository
 
-Repository gồm mã nguồn backend, dashboard, firmware ESP32 và tài liệu kỹ thuật Markdown. Các tệp cấu hình riêng (`.env`, `secrets.h`, `config/cameras.yaml`), cơ sở dữ liệu, ảnh học sinh, video, báo cáo Word/PDF, model và kết quả chạy được giữ cục bộ và không đưa lên GitHub.
+Repository gồm mã nguồn backend, dashboard, firmware ESP32, báo cáo Word/PDF, dữ liệu, ảnh, video, model, kết quả chạy và cấu hình hiện tại. Chỉ thư viện cài đặt, bộ nhớ đệm và các tệp tải dở được bỏ qua.
 
-- Ứng dụng khởi tạo với danh sách camera rỗng khi chưa có `config/cameras.yaml`. Thêm camera từ dashboard hoặc sao chép `config/cameras.example.yaml` thành `config/cameras.yaml`.
-- Model cần đặt trong `models/` theo hướng dẫn huấn luyện ở trên. Video demo cần tải riêng theo các README trong `data/demo/`.
-- Với ESP32, sao chép `Phat hien hut thuoc la dien tu vape/secrets.example.h` thành `secrets.h` trong cùng thư mục rồi điền thông tin kết nối.
+Các tệp model, video, Word, PDF và cơ sở dữ liệu được lưu bằng Git LFS. Để tải đầy đủ:
+
+```bash
+git lfs install
+git clone https://github.com/ZLabVN-2024/vapeguard-ai.git
+cd vapeguard-ai
+git lfs pull
+```
+
+Cấu hình Wi-Fi/Firebase của ESP32 nằm trong `Phat hien hut thuoc la dien tu vape/secrets.h`. Khi dùng cho thiết bị khác, thay thông tin kết nối tại tệp này. Cấu hình ứng dụng nằm trong `.env` và camera trong `config/cameras.yaml`.

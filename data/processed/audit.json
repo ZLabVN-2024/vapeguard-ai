@@ -1,0 +1,27 @@
+{
+  "train": {
+    "images": 15443,
+    "negative_images": 103,
+    "boxes_cigarette": 10906,
+    "boxes_vape": 8189,
+    "boxes_smoke": 538,
+    "tiny_image": 242
+  },
+  "val": {
+    "images": 2019,
+    "negative_images": 13,
+    "boxes_vape": 984,
+    "boxes_cigarette": 1464,
+    "tiny_image": 30,
+    "boxes_smoke": 57
+  },
+  "test": {
+    "images": 1918,
+    "negative_images": 15,
+    "boxes_vape": 1056,
+    "boxes_cigarette": 1361,
+    "boxes_smoke": 64,
+    "tiny_image": 31
+  },
+  "errors": []
+}

@@ -1,0 +1,137 @@
+- generic [ref=f1e3]:
+  - link "Bỏ qua điều hướng" [ref=f1e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Điều hướng chính" [ref=f1e5]:
+    - generic [ref=f1e11]:
+      - strong [ref=f1e12]: VapeGuard
+      - generic [ref=f1e13]: An toàn học đường
+    - navigation [ref=f1e14]:
+      - paragraph [ref=f1e15]: Nhà trường
+      - button "Tổng quan" [ref=f1e16] [cursor=pointer]
+      - button "Camera" [ref=f1e24] [cursor=pointer]
+      - button "Sự kiện" [ref=f1e29] [cursor=pointer]
+      - button "Học sinh" [ref=f1e34] [cursor=pointer]
+      - button "Huấn luyện" [ref=f1e40] [cursor=pointer]
+    - generic [ref=f1e59]:
+      - strong [ref=f1e60]: Dữ liệu học sinh
+      - generic [ref=f1e61]: Nội bộ · cần người xác minh
+    - generic [ref=f1e62]:
+      - text: Hệ thống nội bộ
+      - generic [ref=f1e64]: v0.2
+  - main [ref=f1e65]:
+    - generic [ref=f1e66]:
+      - generic [ref=f1e67]:
+        - generic [ref=f1e68]: Trung tâm an toàn học đường
+        - heading "Quản lý camera" [level=1] [ref=f1e223]
+        - paragraph [ref=f1e70]: USB webcam và RTSP/IP camera trong mạng nội bộ
+      - generic [ref=f1e71]:
+        - generic [ref=f1e72]: Khuôn viên chính
+        - generic [ref=f1e78]: 0 camera online
+        - button "Làm mới dữ liệu" [ref=f1e80] [cursor=pointer]
+    - generic [ref=f1e224]:
+      - generic [ref=f1e225]:
+        - generic [ref=f1e226]:
+          - heading "2 camera đã cấu hình" [level=2] [ref=f1e227]
+          - paragraph [ref=f1e228]: Chọn USB, RTSP/IP hoặc video kiểm thử; mỗi nguồn dùng tracker riêng.
+        - button "Thêm nguồn camera" [active] [ref=f1e229] [cursor=pointer]
+      - generic [ref=f1e231]:
+        - article [ref=f1e232]:
+          - article [ref=f1e233]:
+            - generic [ref=f1e234]:
+              - generic [ref=f1e235]: Camera đang dừng
+              - generic [ref=f1e240]: Đang dừng
+            - generic [ref=f1e243]:
+              - strong [ref=f1e244]: Camera cổng A
+              - generic [ref=f1e245]: Cổng chính - Khu A
+          - generic [ref=f1e252]:
+            - generic [ref=f1e253]:
+              - generic [ref=f1e254]:
+                - term [ref=f1e255]: Nguồn
+                - definition [ref=f1e256]: USB camera 0
+              - generic [ref=f1e257]:
+                - term [ref=f1e258]: Ngưỡng
+                - definition [ref=f1e259]: 72%
+              - generic [ref=f1e260]:
+                - term [ref=f1e261]: Xử lý
+                - definition [ref=f1e262]: 1/2 khung hình
+            - generic [ref=f1e263]:
+              - button "Khởi động" [ref=f1e264] [cursor=pointer]
+              - button "Xóa Camera cổng A" [ref=f1e271] [cursor=pointer]
+        - article [ref=f1e275]:
+          - article [ref=f1e276]:
+            - generic [ref=f1e277]:
+              - generic [ref=f1e278]: Camera đang dừng
+              - generic [ref=f1e283]: Đang dừng
+            - generic [ref=f1e286]:
+              - strong [ref=f1e287]: Kiểm thử lớp học Việt Nam
+              - generic [ref=f1e288]: Phòng học mẫu
+          - generic [ref=f1e295]:
+            - generic [ref=f1e296]:
+              - generic [ref=f1e297]:
+                - term [ref=f1e298]: Nguồn
+                - definition [ref=f1e299]: Video · pexels_vietnamese_students_classroom_37777213.mp4
+              - generic [ref=f1e300]:
+                - term [ref=f1e301]: Ngưỡng
+                - definition [ref=f1e302]: 72%
+              - generic [ref=f1e303]:
+                - term [ref=f1e304]: Xử lý
+                - definition [ref=f1e305]: 1/3 khung hình
+            - generic [ref=f1e306]:
+              - button "Khởi động" [ref=f1e307] [cursor=pointer]
+              - button "Xóa Kiểm thử lớp học Việt Nam" [ref=f1e314] [cursor=pointer]
+  - dialog [ref=f1e318]:
+    - generic [ref=f1e319]:
+      - generic [ref=f1e320]:
+        - heading "Thêm nguồn camera" [level=2] [ref=f1e321]
+        - paragraph [ref=f1e322]: Chọn đúng loại nguồn trước khi cấu hình thông tin giám sát.
+      - button "Đóng" [ref=f1e323] [cursor=pointer]
+    - generic [ref=f1e327]:
+      - group "Loại nguồn" [ref=f1e328]:
+        - radiogroup "Loại nguồn camera" [ref=f1e330]:
+          - radio "USB Webcam cắm trực tiếp" [ref=f1e331] [cursor=pointer]:
+            - generic [ref=f1e340]:
+              - strong [ref=f1e341]: USB
+              - generic [ref=f1e342]: Webcam cắm trực tiếp
+          - radio "RTSP / IP Camera trong mạng LAN" [ref=f1e343] [cursor=pointer]:
+            - generic [ref=f1e349]:
+              - strong [ref=f1e350]: RTSP / IP
+              - generic [ref=f1e351]: Camera trong mạng LAN
+          - radio "Video thử Tệp có trên máy chủ" [checked] [ref=f1e352] [cursor=pointer]:
+            - generic [ref=f1e357]:
+              - strong [ref=f1e358]: Video thử
+              - generic [ref=f1e359]: Tệp có trên máy chủ
+      - generic [ref=f1e360]:
+        - text: Video kiểm thử
+        - combobox "Video kiểm thử Video sẽ tự lặp khi chạy hết để mô phỏng một luồng camera." [ref=f1e361] [cursor=pointer]:
+          - option "source vape pexels 2340433 · Video kiểm thử · MP4" [selected]
+          - option "pexels vietnamese students classroom 37777213 · Video kiểm thử · MP4"
+        - generic [ref=f1e362]: Video sẽ tự lặp khi chạy hết để mô phỏng một luồng camera.
+      - generic [ref=f1e363]:
+        - generic [ref=f1e364]:
+          - text: Tên hiển thị
+          - textbox "Tên hiển thị" [ref=f1e365]:
+            - /placeholder: Camera hành lang A
+        - generic [ref=f1e366]:
+          - text: Khu vực
+          - textbox "Khu vực" [ref=f1e367]:
+            - /placeholder: Tầng 2 · Khu A
+      - generic [ref=f1e368]:
+        - text: ID kỹ thuật
+        - textbox "ID kỹ thuật Tự tạo từ tên; có thể chỉnh bằng chữ thường, số, gạch ngang hoặc gạch dưới." [ref=f1e369]:
+          - /placeholder: camera-hanh-lang-a
+        - generic [ref=f1e370]: Tự tạo từ tên; có thể chỉnh bằng chữ thường, số, gạch ngang hoặc gạch dưới.
+      - generic [ref=f1e371]:
+        - generic [ref=f1e372]:
+          - text: Xử lý mỗi N frame
+          - spinbutton "Xử lý mỗi N frame" [ref=f1e373]: "3"
+        - generic [ref=f1e374]:
+          - text: Ngưỡng cảnh báo
+          - spinbutton "Ngưỡng cảnh báo" [ref=f1e375]: "0.72"
+      - generic [ref=f1e376]:
+        - checkbox "Khởi động sau khi lưu Nên tắt khi đang cấu hình hoặc khi thiết bị chưa được gắn vào Docker." [ref=f1e377]
+        - generic [ref=f1e378]:
+          - strong [ref=f1e379]: Khởi động sau khi lưu
+          - generic [ref=f1e380]: Nên tắt khi đang cấu hình hoặc khi thiết bị chưa được gắn vào Docker.
+      - generic [ref=f1e381]:
+        - button "Hủy" [ref=f1e382] [cursor=pointer]
+        - button "Lưu nguồn camera" [ref=f1e383] [cursor=pointer]

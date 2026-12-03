@@ -1,0 +1,126 @@
+- generic [ref=e3]:
+  - link "Bỏ qua điều hướng" [ref=e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Điều hướng chính" [ref=e5]:
+    - generic [ref=e11]:
+      - strong [ref=e12]: VapeGuard
+      - generic [ref=e13]: An toàn học đường
+    - navigation [ref=e14]:
+      - paragraph [ref=e15]: Nhà trường
+      - button "Tổng quan" [ref=e16] [cursor=pointer]
+      - button "Camera" [ref=e24] [cursor=pointer]
+      - button "Sự kiện" [ref=e29] [cursor=pointer]
+      - button "Học sinh" [ref=e34] [cursor=pointer]
+      - button "Huấn luyện" [ref=e40] [cursor=pointer]
+    - generic [ref=e59]:
+      - strong [ref=e60]: Dữ liệu học sinh
+      - generic [ref=e61]: Nội bộ · cần người xác minh
+    - generic [ref=e62]:
+      - text: Hệ thống nội bộ
+      - generic [ref=e64]: v0.2
+  - main [ref=e65]:
+    - generic [ref=e66]:
+      - generic [ref=e67]:
+        - generic [ref=e68]: Trung tâm an toàn học đường
+        - heading "Quản lý camera" [level=1] [ref=e261]
+        - paragraph [ref=e70]: USB webcam và RTSP/IP camera trong mạng nội bộ
+      - generic [ref=e71]:
+        - generic [ref=e72]: Khuôn viên chính
+        - generic [ref=e78]: 0 camera online
+        - button "Làm mới dữ liệu" [ref=e80] [cursor=pointer]
+    - generic [ref=e262]:
+      - generic [ref=e263]:
+        - generic [ref=e264]:
+          - heading "4 camera đã cấu hình" [level=2] [ref=e265]
+          - paragraph [ref=e266]: Chọn USB, RTSP/IP hoặc video kiểm thử; mỗi nguồn dùng tracker riêng.
+        - button "Thêm nguồn camera" [ref=e267] [cursor=pointer]
+      - generic [ref=e269]:
+        - article [ref=e270]:
+          - article [ref=e271]:
+            - generic [ref=e272]:
+              - generic [ref=e273]: Camera đang dừng
+              - generic [ref=e278]: Đang dừng
+            - generic [ref=e281]:
+              - strong [ref=e282]: Camera cổng A
+              - generic [ref=e283]: Cổng chính - Khu A
+          - generic [ref=e290]:
+            - generic [ref=e291]:
+              - generic [ref=e292]:
+                - term [ref=e293]: Nguồn
+                - definition [ref=e294]: USB camera 0
+              - generic [ref=e295]:
+                - term [ref=e296]: Ngưỡng
+                - definition [ref=e297]: 72%
+              - generic [ref=e298]:
+                - term [ref=e299]: Xử lý
+                - definition [ref=e300]: 1/2 khung hình
+            - paragraph [ref=e301]: Nguồn chưa sẵn sàng · kiểm tra thiết bị hoặc tệp
+            - generic [ref=e304]:
+              - button "Chưa sẵn sàng" [disabled] [ref=e305]
+              - button "Xóa Camera cổng A" [ref=e312] [cursor=pointer]
+        - article [ref=e316]:
+          - article [ref=e317]:
+            - generic [ref=e318]:
+              - generic [ref=e319]: Camera đang dừng
+              - generic [ref=e324]: Đang dừng
+            - generic [ref=e327]:
+              - strong [ref=e328]: ĐỐI CHỨNG · Lớp học bình thường
+              - generic [ref=e329]: Mẫu âm tính · Không có hút thuốc
+          - generic [ref=e336]:
+            - generic [ref=e337]:
+              - generic [ref=e338]:
+                - term [ref=e339]: Nguồn
+                - definition [ref=e340]: Video · pexels_vietnamese_students_classroom_37777213.mp4
+              - generic [ref=e341]:
+                - term [ref=e342]: Ngưỡng
+                - definition [ref=e343]: 72%
+              - generic [ref=e344]:
+                - term [ref=e345]: Xử lý
+                - definition [ref=e346]: 1/3 khung hình
+            - generic [ref=e347]:
+              - button "Khởi động" [ref=e348] [cursor=pointer]
+              - button "Xóa ĐỐI CHỨNG · Lớp học bình thường" [ref=e355] [cursor=pointer]
+        - article [ref=e359]:
+          - article [ref=e360]:
+            - generic [ref=e361]:
+              - generic [ref=e451]: Camera đang dừng
+              - generic [ref=e367]: Đang dừng
+            - generic [ref=e370]:
+              - strong [ref=e371]: DEMO · Phát hiện hành vi vape
+              - generic [ref=e372]: Mẫu dương tính · Thuốc lá điện tử
+          - generic [ref=e379]:
+            - generic [ref=e380]:
+              - generic [ref=e381]:
+                - term [ref=e382]: Nguồn
+                - definition [ref=e383]: Video · pexels_vape_closeup_2340461.mp4
+              - generic [ref=e384]:
+                - term [ref=e385]: Ngưỡng
+                - definition [ref=e386]: 55%
+              - generic [ref=e387]:
+                - term [ref=e388]: Xử lý
+                - definition [ref=e389]: 1/3 khung hình
+            - generic [ref=e390]:
+              - button "Khởi động" [ref=e456] [cursor=pointer]
+              - button "Xóa DEMO · Phát hiện hành vi vape" [ref=e398] [cursor=pointer]
+        - article [ref=e402]:
+          - article [ref=e403]:
+            - generic [ref=e404]:
+              - generic [ref=e405]: Camera đang dừng
+              - generic [ref=e410]: Đang khởi động
+            - generic [ref=e413]:
+              - strong [ref=e414]: DEMO · Phát hiện hút thuốc lá
+              - generic [ref=e415]: Mẫu dương tính · Thuốc lá truyền thống
+          - generic [ref=e422]:
+            - generic [ref=e423]:
+              - generic [ref=e424]:
+                - term [ref=e425]: Nguồn
+                - definition [ref=e426]: Video · pexels_cigarette_face_8226144.mp4
+              - generic [ref=e427]:
+                - term [ref=e428]: Ngưỡng
+                - definition [ref=e429]: 55%
+              - generic [ref=e430]:
+                - term [ref=e431]: Xử lý
+                - definition [ref=e432]: 1/3 khung hình
+            - generic [ref=e433]:
+              - button "Dừng" [active] [ref=e463] [cursor=pointer]
+              - button "Xóa DEMO · Phát hiện hút thuốc lá" [ref=e441] [cursor=pointer]

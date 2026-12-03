@@ -1,0 +1,162 @@
+{
+  "source": "/home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong truong hoc/data/demo/positive/student_vape_outdoor_2340469.mp4",
+  "output": "/home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong truong hoc/data/demo/results/student_vape_outdoor_annotated.mp4",
+  "fps": 29.97,
+  "frames": 450,
+  "duration_seconds": 15.02,
+  "threshold": 0.6,
+  "model": "/home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong truong hoc/models/vape_best.pt",
+  "max_score": 0.8508,
+  "max_device": 0.862,
+  "max_hand_mouth": 0.7472,
+  "max_smoke": 0.8212,
+  "confirmed_event_count": 2,
+  "confirmed_events": [
+    {
+      "time_seconds": 3.27,
+      "frame": 98,
+      "track_id": 1,
+      "state": "cooldown",
+      "score": 0.8508,
+      "device": 0.8149,
+      "hand_mouth": 0.737,
+      "smoke": 0.5485,
+      "temporal": 1.0,
+      "confirmed": true
+    },
+    {
+      "time_seconds": 14.75,
+      "frame": 442,
+      "track_id": 10,
+      "state": "cooldown",
+      "score": 0.7096,
+      "device": 0.501,
+      "hand_mouth": 0.7029,
+      "smoke": 0.6831,
+      "temporal": 1.0,
+      "confirmed": true
+    }
+  ],
+  "timeline": [
+    {
+      "time_seconds": 0.0,
+      "frame": 0,
+      "track_id": 1,
+      "state": "approaching_mouth",
+      "score": 0.5284,
+      "device": 0.627,
+      "hand_mouth": 0.6222,
+      "smoke": 0.5332,
+      "temporal": 0.0,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 3.27,
+      "frame": 98,
+      "track_id": 1,
+      "state": "cooldown",
+      "score": 0.8508,
+      "device": 0.8149,
+      "hand_mouth": 0.737,
+      "smoke": 0.5485,
+      "temporal": 1.0,
+      "confirmed": true
+    },
+    {
+      "time_seconds": 6.71,
+      "frame": 201,
+      "track_id": 5,
+      "state": "approaching_mouth",
+      "score": 0.2988,
+      "device": 0.0,
+      "hand_mouth": 0.5626,
+      "smoke": 0.0,
+      "temporal": 0.65,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 6.74,
+      "frame": 202,
+      "track_id": 10,
+      "state": "approaching_mouth",
+      "score": 0.3805,
+      "device": 0.3175,
+      "hand_mouth": 0.5401,
+      "smoke": 0.689,
+      "temporal": 0.0174,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 9.14,
+      "frame": 274,
+      "track_id": 5,
+      "state": "idle",
+      "score": 0.2979,
+      "device": 0.0,
+      "hand_mouth": 0.5596,
+      "smoke": 0.0,
+      "temporal": 0.65,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 9.24,
+      "frame": 277,
+      "track_id": 10,
+      "state": "idle",
+      "score": 0.2576,
+      "device": 0.0496,
+      "hand_mouth": 0.0812,
+      "smoke": 0.8041,
+      "temporal": 0.65,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 10.34,
+      "frame": 310,
+      "track_id": 9,
+      "state": "approaching_mouth",
+      "score": 0.2473,
+      "device": 0.0,
+      "hand_mouth": 0.3911,
+      "smoke": 0.0,
+      "temporal": 0.65,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 10.64,
+      "frame": 319,
+      "track_id": 5,
+      "state": "approaching_mouth",
+      "score": 0.2822,
+      "device": 0.0,
+      "hand_mouth": 0.5072,
+      "smoke": 0.0,
+      "temporal": 0.65,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 11.14,
+      "frame": 334,
+      "track_id": 10,
+      "state": "approaching_mouth",
+      "score": 0.2825,
+      "device": 0.0761,
+      "hand_mouth": 0.1298,
+      "smoke": 0.7861,
+      "temporal": 0.65,
+      "confirmed": false
+    },
+    {
+      "time_seconds": 14.75,
+      "frame": 442,
+      "track_id": 10,
+      "state": "cooldown",
+      "score": 0.7096,
+      "device": 0.501,
+      "hand_mouth": 0.7029,
+      "smoke": 0.6831,
+      "temporal": 1.0,
+      "confirmed": true
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+- generic [ref=f1e3]:
+  - link "Bỏ qua điều hướng" [ref=f1e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Điều hướng chính" [ref=f1e5]:
+    - generic [ref=f1e11]:
+      - strong [ref=f1e12]: VapeGuard
+      - generic [ref=f1e13]: An toàn học đường
+    - navigation [ref=f1e14]:
+      - paragraph [ref=f1e15]: Nhà trường
+      - button "Tổng quan" [ref=f1e16] [cursor=pointer]
+      - button "Camera" [ref=f1e24] [cursor=pointer]
+      - button "Sự kiện" [ref=f1e29] [cursor=pointer]
+      - button "Học sinh" [ref=f1e34] [cursor=pointer]
+      - button "Huấn luyện" [ref=f1e40] [cursor=pointer]
+    - generic [ref=f1e59]:
+      - strong [ref=f1e60]: Dữ liệu học sinh
+      - generic [ref=f1e61]: Nội bộ · cần người xác minh
+    - generic [ref=f1e62]:
+      - text: Hệ thống nội bộ
+      - generic [ref=f1e64]: v0.2
+  - main [ref=f1e65]:
+    - generic [ref=f1e66]:
+      - generic [ref=f1e67]:
+        - generic [ref=f1e68]: Trung tâm an toàn học đường
+        - heading "Trung tâm giám sát" [level=1] [ref=f1e69]
+        - paragraph [ref=f1e70]: Theo dõi camera và cảnh báo theo thời gian thực
+      - generic [ref=f1e71]:
+        - generic [ref=f1e72]: Khuôn viên chính
+        - generic [ref=f1e78]: 0 camera online
+        - button "Làm mới dữ liệu" [ref=f1e80] [cursor=pointer]
+    - generic [ref=f1e86]:
+      - region "Bối cảnh nhà trường" [ref=f1e87]:
+        - generic [ref=f1e94]:
+          - strong [ref=f1e95]: Không gian học đường an toàn
+          - generic [ref=f1e96]: Giám sát có trách nhiệm · cảnh báo cần được xác minh
+        - generic [ref=f1e97]: Năm học 2026–2027
+      - region "Chỉ số hệ thống" [ref=f1e98]:
+        - article [ref=f1e99]:
+          - generic [ref=f1e104]:
+            - generic [ref=f1e105]: Camera hoạt động
+            - strong [ref=f1e106]: 0/1
+            - generic [ref=f1e107]: Kiểm tra camera offline
+        - article [ref=f1e108]:
+          - generic [ref=f1e112]:
+            - generic [ref=f1e113]: Cảnh báo hôm nay
+            - strong [ref=f1e114]: "0"
+            - generic [ref=f1e115]: 0 mức cao
+        - article [ref=f1e116]:
+          - generic [ref=f1e124]:
+            - generic [ref=f1e125]: Hồ sơ nhận diện
+            - strong [ref=f1e126]: "0"
+            - generic [ref=f1e127]: Đang tắt trong cấu hình
+        - article [ref=f1e128]:
+          - generic [ref=f1e133]:
+            - generic [ref=f1e134]: Thiết bị inference
+            - strong [ref=f1e135]: CPU
+            - generic [ref=f1e136]: Chế độ máy phổ thông
+      - generic [ref=f1e137]:
+        - generic [ref=f1e138]:
+          - generic [ref=f1e139]:
+            - generic [ref=f1e140]:
+              - heading "Camera trực tiếp" [level=2] [ref=f1e141]
+              - paragraph [ref=f1e142]: Khung hình đã gắn nhãn AI
+            - button "Xem tất cả" [ref=f1e143] [cursor=pointer]
+          - article [ref=f1e147]:
+            - generic [ref=f1e148]:
+              - generic [ref=f1e149]: Camera đang dừng
+              - generic [ref=f1e154]: Đang dừng
+            - generic [ref=f1e157]:
+              - strong [ref=f1e158]: Camera cổng A
+              - generic [ref=f1e159]: Cổng chính - Khu A
+        - generic [ref=f1e166]:
+          - generic [ref=f1e167]:
+            - generic [ref=f1e168]:
+              - heading "Sự kiện gần đây" [level=2] [ref=f1e169]
+              - paragraph [ref=f1e170]: Cập nhật trực tiếp
+            - button "Nhật ký" [ref=f1e171] [cursor=pointer]
+          - generic [ref=f1e175]:
+            - strong [ref=f1e180]: Chưa có cảnh báo
+            - paragraph [ref=f1e181]: Sự kiện đã xác nhận bởi chuỗi tín hiệu sẽ xuất hiện tại đây.
+      - generic [ref=f1e182]:
+        - generic [ref=f1e188]:
+          - strong [ref=f1e189]: GPU chưa kết nối
+          - generic [ref=f1e190]: Thiết bị xử lý AI
+        - generic [ref=f1e192]:
+          - generic [ref=f1e193]: VRAM đang dùng
+          - strong [ref=f1e194]: 0 / 0 MB
+        - generic [ref=f1e200]:
+          - strong [ref=f1e201]: Model custom sẵn sàng
+          - generic [ref=f1e202]: models/vape_best.pt

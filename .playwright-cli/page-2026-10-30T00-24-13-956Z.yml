@@ -1,0 +1,16 @@
+- generic [ref=f3e3]:
+  - banner [ref=f3e4]:
+    - strong [ref=f3e13]: VapeGuard
+    - navigation [ref=f3e14]:
+      - button [ref=f3e15] [cursor=pointer]
+      - button [ref=f3e19] [cursor=pointer]
+      - button [ref=f3e22] [cursor=pointer]
+    - generic [ref=f3e27]:
+      - strong [ref=f3e36]: 0/0
+      - generic [ref=f3e37]:
+        - strong [ref=f3e40]: "0"
+        - generic [ref=f3e41]: sự cố hôm nay
+      - generic [ref=f3e42]: 07:24:13
+      - button "Làm mới dữ liệu và ảnh chụp" [ref=f3e44] [cursor=pointer]
+  - main [ref=f3e50]:
+    - generic [ref=f3e51]: Đang kết nối trung tâm giám sát an ninh…

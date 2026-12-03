@@ -1,0 +1,9 @@
+path: /home/huyvt11/Documents/Z Workspace/Thiet bi phat hien hut thuoc la vape trong
+  truong hoc/data/processed
+train: train/images
+val: val/images
+test: test/images
+names:
+  0: vape
+  1: smoke
+  2: cigarette

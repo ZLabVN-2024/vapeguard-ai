@@ -1,0 +1,18 @@
+- generic [ref=f1e3]:
+  - banner [ref=f1e4]:
+    - generic [ref=f1e12]:
+      - strong [ref=f1e13]: VapeGuard
+      - generic [ref=f1e14]: VMS 2.0
+    - navigation [ref=f1e15]:
+      - button [ref=f1e16] [cursor=pointer]
+      - button [ref=f1e20] [cursor=pointer]
+      - button [ref=f1e23] [cursor=pointer]
+    - generic [ref=f1e28]:
+      - strong [ref=f1e37]: 0/0
+      - generic [ref=f1e38]:
+        - strong [ref=f1e41]: "0"
+        - generic [ref=f1e42]: sự cố hôm nay
+      - generic [ref=f1e43]: 08:16:04
+      - button "Làm mới dữ liệu và ảnh chụp" [ref=f1e48] [cursor=pointer]
+  - main [ref=f1e54]:
+    - generic [ref=f1e55]: Đang kết nối trung tâm giám sát an ninh…

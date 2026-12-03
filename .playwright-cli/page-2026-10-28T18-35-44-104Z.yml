@@ -1,0 +1,81 @@
+- generic [ref=f1e3]:
+  - link "Bỏ qua điều hướng" [ref=f1e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Điều hướng chính" [ref=f1e5]:
+    - generic [ref=f1e11]:
+      - strong [ref=f1e12]: VapeGuard
+      - generic [ref=f1e13]: AI Vision
+    - navigation [ref=f1e14]:
+      - paragraph [ref=f1e15]: Vận hành
+      - button "Tổng quan" [ref=f1e16] [cursor=pointer]
+      - button "Camera" [ref=f1e24] [cursor=pointer]
+      - button "Sự kiện" [ref=f1e29] [cursor=pointer]
+      - button "Học sinh" [ref=f1e34] [cursor=pointer]
+      - button "Huấn luyện" [ref=f1e40] [cursor=pointer]
+    - generic [ref=f1e59]:
+      - strong [ref=f1e60]: Dữ liệu nội bộ
+      - generic [ref=f1e61]: Nhận diện cần người xác minh
+    - generic [ref=f1e62]:
+      - text: Hệ thống nội bộ
+      - generic [ref=f1e64]: v0.2
+  - button "Đóng menu" [ref=f1e184] [cursor=pointer]
+  - main [ref=f1e65]:
+    - generic [ref=f1e66]:
+      - button "Mở menu" [active] [ref=f1e67] [cursor=pointer]
+      - heading "Trung tâm giám sát" [level=1] [ref=f1e70]
+      - button "Làm mới dữ liệu" [ref=f1e72] [cursor=pointer]
+    - generic [ref=f1e78]:
+      - region "Chỉ số hệ thống" [ref=f1e79]:
+        - article [ref=f1e80]:
+          - generic [ref=f1e85]:
+            - generic [ref=f1e86]: Camera hoạt động
+            - strong [ref=f1e87]: 0/1
+            - generic [ref=f1e88]: Kiểm tra camera offline
+        - article [ref=f1e89]:
+          - generic [ref=f1e93]:
+            - generic [ref=f1e94]: Cảnh báo hôm nay
+            - strong [ref=f1e95]: "0"
+            - generic [ref=f1e96]: 0 mức cao
+        - article [ref=f1e97]:
+          - generic [ref=f1e105]:
+            - generic [ref=f1e106]: Hồ sơ nhận diện
+            - strong [ref=f1e107]: "0"
+            - generic [ref=f1e108]: Đang tắt trong cấu hình
+        - article [ref=f1e109]:
+          - generic [ref=f1e114]:
+            - generic [ref=f1e115]: Thiết bị inference
+            - strong [ref=f1e116]: CPU
+            - generic [ref=f1e117]: Chế độ máy phổ thông
+      - generic [ref=f1e118]:
+        - generic [ref=f1e119]:
+          - generic [ref=f1e120]:
+            - generic [ref=f1e121]:
+              - heading "Camera trực tiếp" [level=2] [ref=f1e122]
+              - paragraph [ref=f1e123]: Khung hình đã gắn nhãn AI
+            - button "Xem tất cả" [ref=f1e124] [cursor=pointer]
+          - article [ref=f1e128]:
+            - generic [ref=f1e129]:
+              - generic [ref=f1e130]: Camera đang tắt
+              - generic [ref=f1e135]: offline
+            - generic [ref=f1e138]:
+              - strong [ref=f1e139]: Camera cổng A
+              - generic [ref=f1e140]: Cổng chính - Khu A
+        - generic [ref=f1e147]:
+          - generic [ref=f1e148]:
+            - generic [ref=f1e149]:
+              - heading "Sự kiện gần đây" [level=2] [ref=f1e150]
+              - paragraph [ref=f1e151]: Cập nhật trực tiếp
+            - button "Nhật ký" [ref=f1e152] [cursor=pointer]
+          - generic [ref=f1e156]:
+            - strong [ref=f1e161]: Chưa có cảnh báo
+            - paragraph [ref=f1e162]: Sự kiện đã xác nhận bởi chuỗi tín hiệu sẽ xuất hiện tại đây.
+      - generic [ref=f1e163]:
+        - generic [ref=f1e169]:
+          - strong [ref=f1e170]: GPU chưa kết nối
+          - generic [ref=f1e171]: Thiết bị xử lý AI
+        - generic [ref=f1e173]:
+          - generic [ref=f1e174]: VRAM đang dùng
+          - strong [ref=f1e175]: 0 / 0 MB
+        - generic [ref=f1e181]:
+          - strong [ref=f1e182]: Model custom sẵn sàng
+          - generic [ref=f1e183]: models/vape_best.pt
