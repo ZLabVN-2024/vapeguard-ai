@@ -35,6 +35,8 @@ docker compose logs -f vapeguard
 
 Mở dashboard tại <http://localhost:8000>, API docs tại <http://localhost:8000/docs> và health check tại <http://localhost:8000/api/health>.
 
+Docker tự build giao diện; không cần cài Node.js hoặc build `frontend/dist` trên máy chủ. Nếu chỉ chạy video thử hoặc camera CCTV, hoặc máy không có thiết bị `/dev/video0`, xóa khối `devices` trong service đang dùng của `docker-compose.yml` trước khi khởi động. Ánh xạ USB hiện tại dành cho Linux có webcam tương ứng.
+
 Nếu cổng `8000` đang được ứng dụng khác sử dụng, đặt `VAPEGUARD_PORT=8010` trong `.env` và truy cập <http://localhost:8010>.
 
 Cấu hình CPU mặc định dùng ảnh 416 px, 4 luồng CPU và một worker ứng dụng để tránh nhân đôi model. Có thể đổi trong `.env`:
@@ -195,7 +197,7 @@ Trạng thái kiểm thử checkpoint hiện tại: cả hai mẫu dương tính
 
 ## Nội dung repository
 
-Repository gồm mã nguồn backend, dashboard, firmware ESP32, báo cáo Word/PDF, dữ liệu, ảnh, video, model, kết quả chạy và cấu hình hiện tại. Chỉ thư viện cài đặt, bộ nhớ đệm và các tệp tải dở được bỏ qua.
+Nội dung chuẩn bị để tải lên gồm mã nguồn backend, dashboard, firmware ESP32, báo cáo Word/PDF, dữ liệu, ảnh, video, model, kết quả chạy và cấu hình camera. Thư viện cài đặt, bộ nhớ đệm, các tệp tải dở và cấu hình bí mật (`.env`, `secrets.h`) được bỏ qua.
 
 Các tệp model, video, Word, PDF và cơ sở dữ liệu được lưu bằng Git LFS. Để tải đầy đủ:
 
@@ -206,4 +208,4 @@ cd vapeguard-ai
 git lfs pull
 ```
 
-Cấu hình Wi-Fi/Firebase của ESP32 nằm trong `Phat hien hut thuoc la dien tu vape/secrets.h`. Khi dùng cho thiết bị khác, thay thông tin kết nối tại tệp này. Cấu hình ứng dụng nằm trong `.env` và camera trong `config/cameras.yaml`.
+Cấu hình ứng dụng: sao chép `.env.example` thành `.env`. Với ESP32, sao chép `Phat hien hut thuoc la dien tu vape/secrets.example.h` thành `secrets.h` trong cùng thư mục, rồi điền Wi-Fi/Firebase riêng của thiết bị. Hai tệp cấu hình bí mật chỉ được lưu cục bộ. Cấu hình camera nằm trong `config/cameras.yaml`.

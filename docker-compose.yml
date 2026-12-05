@@ -25,7 +25,6 @@ services:
       - ./models:/app/models
       - ./config:/app/config
       - ./backend:/app/backend
-      - ./frontend/dist:/app/frontend/dist
 
   vapeguard-gpu:
     profiles: ["gpu"]
